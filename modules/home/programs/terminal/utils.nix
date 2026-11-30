@@ -8,7 +8,6 @@
     lazyjournal # over dmesg, journalctl
     duf # df alternative, over dysk (2 best) pydf di dfc dfrs
     rip2 # rm, trash-cli alternative
-    procs # process viewer, over ps aux
     ripgrep # grep/ack alternative
     fzf # fuzzy finder
     fd # find alternative
