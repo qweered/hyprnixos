@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   cfg,
   config,
   inputs,
@@ -10,6 +11,8 @@
 
   users = {
     mutableUsers = false;
+    # TODO: customize per user
+    defaultUserShell = pkgs.nushell;
     users = lib.mapAttrs (
       name: user:
       let
@@ -19,7 +22,7 @@
         isNormalUser = true;
         initialPassword = if hashedPasswordFile == null then "password" else null;
         inherit hashedPasswordFile;
-        inherit (user) shell description;
+        inherit (user) description;
         extraGroups = [
           "networkmanager"
           "wheel"

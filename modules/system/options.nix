@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 
@@ -86,11 +85,6 @@
               description = lib.mkOption {
                 type = lib.types.str;
                 description = "GECOS description of the user.";
-              };
-              shell = lib.mkOption {
-                type = lib.types.shellPackage;
-                default = pkgs.nushell;
-                description = "Login shell for the user.";
               };
               groups = lib.mkOption {
                 type = lib.types.listOf lib.types.str;
