@@ -17,7 +17,5 @@
     ffmpeg # video/audio converter
     yt-dlp # download videos
     wireplumber # audio control
-    wget # download files, over curl
-    jq
   ];
 }
