@@ -1,34 +1,43 @@
 {
   user,
   pkgs,
+  lib,
+  osConfig,
   ...
 }:
 let
   inherit (user) flakeDirectory;
+  cadeEnabled = osConfig.programs.cade.enable or false;
+  cadeHook = pkgs.runCommand "cade-nushell-hook.nu" { } ''
+    ${lib.getExe osConfig.programs.cade.package} hook nushell > $out
+  '';
 in
 {
-  home.packages = with pkgs; [
-    fishPlugins.fish-you-should-use
-    fishPlugins.fishbang
-    fishPlugins.autopair
-  ];
-
   home.sessionVariables.RIP_GRAVEYARD = "/tmp/graveyard"; # TODO: unneeded with imprermamence
 
-  programs.fish = {
+  programs.nushell = {
     enable = true;
-    interactiveShellInit = ''
-      set fish_greeting
-    '';
-    functions = {
-      which-real = ''
-        readlink -f (command -v -- $argv)
-      '';
-      # Eval locally, build remotely. Order of args matters
-      rom-build-jon = ''
-        rom build $argv -- -f . --store ssh-ng://jon-server --eval-store auto
-      '';
+    loadSessionVariables = true;
+    settings = {
+      show_banner = false;
     };
+    extraConfig = ''
+      def which-real [cmd: string] {
+        ^readlink -f (which $cmd | where type == external | get path.0)
+      }
+
+      # Eval locally, build remotely. Order of args matters
+      def --wrapped rom-build-jon [...args] {
+        ^rom build ...$args -- -f . --store ssh-ng://jon-server --eval-store auto
+      }
+
+      def nix-olde [] {
+        ^nix-olde -f ${flakeDirectory} o> ${flakeDirectory}/OUTDATED.md # TODO: add verbosity for not existing in repology packages
+      }
+    ''
+    + lib.optionalString cadeEnabled ''
+      source ${cadeHook}
+    '';
     shellAliases = {
       nh-clean = "nh clean all --optimise --keep 3 --keep-one --cross-filesystems";
 
@@ -53,7 +62,6 @@ in
       svi = "sudo nvim";
       codex = "codex --dangerously-bypass-hook-trust";
       nix-env = "echo 'Do not use nix-env ever, use nix shell or nix run instead'";
-      nix-olde = "nix-olde -f ${flakeDirectory} > ${flakeDirectory}/OUTDATED.md"; # TODO: add verbosity for not existing in repology packages
     };
   };
 }

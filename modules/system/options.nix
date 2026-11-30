@@ -89,7 +89,7 @@
               };
               shell = lib.mkOption {
                 type = lib.types.shellPackage;
-                default = pkgs.fish;
+                default = pkgs.nushell;
                 description = "Login shell for the user.";
               };
               groups = lib.mkOption {

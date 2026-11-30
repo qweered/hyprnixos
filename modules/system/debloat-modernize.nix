@@ -56,7 +56,4 @@
 
   # CONFIG: enable upstream, also one of the last haskell packages in closure
   systemd.enableStrictShellChecks = true;
-
-  # CONFIG: enable upstream
-  programs.fish.useBabelfish = true;
 }

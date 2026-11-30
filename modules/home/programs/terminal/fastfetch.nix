@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  ...
+}:
 let
   fastfetch = pkgs.fastfetch.override {
     enlightenmentSupport = false;
@@ -12,7 +16,9 @@ let
   };
 in
 {
-  programs.fish.interactiveShellInit = "fastfetch";
+  programs.nushell.extraConfig = lib.mkAfter ''
+    fastfetch
+  '';
 
   programs.fastfetch = {
     enable = true;
