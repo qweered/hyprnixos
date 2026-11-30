@@ -17,7 +17,6 @@
 * spotify -> spicetify
 * discord -> equibop
 * telegram -> ayugram
-* ls -> eza
 * cat -> bat
 * cd -> zoxide
 * rm -> rip

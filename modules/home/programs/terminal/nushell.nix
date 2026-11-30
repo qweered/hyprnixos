@@ -41,6 +41,10 @@ in
     shellAliases = {
       nh-clean = "nh clean all --optimise --keep 3 --keep-one --cross-filesystems";
 
+      ll = "ls -l";
+      la = "ls -a";
+      lla = "ls -la";
+
       ".." = "cd ..";
       "..." = "cd ../..";
       "...." = "cd ../../..";
@@ -56,7 +60,6 @@ in
       top = "btop";
       htop = "btop";
       ps = "procs";
-      tree = "eza --tree";
       rm = "rip";
       terraform = "tofu";
       svi = "sudo nvim";
