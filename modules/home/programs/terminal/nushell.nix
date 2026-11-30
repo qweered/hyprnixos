@@ -1,12 +1,10 @@
 {
-  user,
   pkgs,
   lib,
   osConfig,
   ...
 }:
 let
-  inherit (user) flakeDirectory;
   cadeEnabled = osConfig.programs.cade.enable or false;
   cadeHook = pkgs.runCommand "cade-nushell-hook.nu" { } ''
     ${lib.getExe osConfig.programs.cade.package} hook nushell > $out
@@ -30,10 +28,6 @@ in
       # Eval locally, build remotely. Order of args matters
       def --wrapped rom-build-jon [...args] {
         ^rom build ...$args -- -f . --store ssh-ng://jon-server --eval-store auto
-      }
-
-      def nix-olde [] {
-        ^nix-olde -f ${flakeDirectory} o> ${flakeDirectory}/OUTDATED.md # TODO: add verbosity for not existing in repology packages
       }
     ''
     + lib.optionalString cadeEnabled ''
