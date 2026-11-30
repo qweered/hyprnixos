@@ -29,6 +29,15 @@ in
       def --wrapped rom-build-jon [...args] {
         ^rom build ...$args -- -f . --store ssh-ng://jon-server --eval-store auto
       }
+
+      # Remind when a command has a shorter alias (zsh-you-should-use equivalent)
+      $env.config.hooks.pre_execution = ($env.config.hooks.pre_execution? | default [] | append {||
+        let cmd = (commandline | str trim)
+        if ($cmd | is-empty) { return }
+        for m in (scope aliases | where {|a| $cmd == $a.expansion or ($cmd | str starts-with $"($a.expansion) ") }) {
+          print -e $"(ansi yellow)Found alias for \"($m.expansion)\": use \"($m.name)\"(ansi reset)"
+        }
+      })
     ''
     + lib.optionalString cadeEnabled ''
       source ${cadeHook}
