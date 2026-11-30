@@ -1,5 +1,5 @@
 diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 08e2c7a37a09d..85aa57925c32f 100644
+index 08e2c7a37a09de..85aa57925c32fe 100644
 --- a/pkgs/stdenv/generic/check-meta.nix
 +++ b/pkgs/stdenv/generic/check-meta.nix
 @@ -72,7 +72,7 @@ let
@@ -12,7 +12,7 @@ index 08e2c7a37a09d..85aa57925c32f 100644
    allowNonSource =
      let
 diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 058e383e0b7aa..c9ac4145eb4cd 100644
+index 058e383e0b7aa0..c9ac4145eb4cdb 100644
 --- a/pkgs/top-level/config.nix
 +++ b/pkgs/top-level/config.nix
 @@ -251,9 +251,7 @@ let

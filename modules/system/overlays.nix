@@ -15,7 +15,6 @@ in
       nurl = prev.nurl.override { nix = config.nix.package; };
       nixpkgs-review = prev.nixpkgs-review.override { nix = config.nix.package; };
       nix-update = prev.nix-update.override { nix = config.nix.package; };
-      xdg-utils = inputs.xdg-utils-nu.packages.${system}.xdg-utils-nu-uutils;
 
       inherit (llm-agents)
         antigravity-cli

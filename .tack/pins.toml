@@ -42,18 +42,17 @@ names = ["nix-darwin"]
 [inputs.nixpkgs]
 url = "gh:NixOS/nixpkgs/nixos-unstable"
 patches = [
-  # Unfree by default
-  "https://github.com/qweered/nixpkgs/pull/8",
-  "nixpkgs-pr:593698",
   # singularity-app: init
   # "nixpkgs-pr:535346",
+
+  # Unfree by default
+  "https://github.com/qweered/nixpkgs/pull/8",
+  # xdg-utils-nu: init
+  "nixpkgs-pr:595518",
 ]
 
 #[inputs.nixpkgs-unpatched]
 #url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-
-#[inputs.nixpkgs-master]
-#url = "gh:NixOS/nixpkgs/master"
 
 [inputs.determinate]
 url = "https://flakehub.com/f/DeterminateSystems/nix-src/*"
@@ -119,10 +118,6 @@ url = "gh:Mic92/sops-nix"
 [inputs.declarative-flatpak]
 url = "gh:in-a-dil-emma/declarative-flatpak/latest"
 
-# TODO: drop, use nixpkgs version
-[inputs.tack]
-url = "gh:manic-systems/tack"
-
 # TODO: drop, add to nixpkgs
 [inputs.ncro]
 url = "gh:manic-systems/ncro"
@@ -130,6 +125,3 @@ url = "gh:manic-systems/ncro"
 # TODO: drop, add to nixpkgs
 [inputs.cade]
 url = "gh:manic-systems/cade"
-
-[inputs.xdg-utils-nu]
-url = "gh:manic-systems/xdg-utils.nu"
