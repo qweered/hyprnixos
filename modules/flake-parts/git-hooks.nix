@@ -33,12 +33,6 @@
             priority = 0;
             settings.edit = true;
           };
-          shellcheck = {
-            enable = true;
-            files = "\\.(sh|bash|fish)$|\\.envrc";
-            priority = 0;
-            types = [ "file" ];
-          };
           statix = {
             enable = true;
             entry = "${lib.getExe pkgs.statix} fix";
