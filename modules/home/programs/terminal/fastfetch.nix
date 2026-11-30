@@ -17,7 +17,9 @@ let
 in
 {
   programs.nushell.extraConfig = lib.mkAfter ''
-    fastfetch
+    if $nu.is-interactive {
+      fastfetch
+    }
   '';
 
   programs.fastfetch = {

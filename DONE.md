@@ -21,7 +21,6 @@
 * cd -> zoxide
 * rm -> rip
 * htop -> btop
-* du -> gdu
 * find -> fd, fzf
 * grep -> ripgrep
 * ps aux -> procs

@@ -20,10 +20,11 @@ in
     loadSessionVariables = true;
     settings = {
       show_banner = false;
+      completions.algorithm = "fuzzy";
     };
     extraConfig = ''
       def which-real [cmd: string] {
-        ^readlink -f (which $cmd | where type == external | get path.0)
+        ^readlink -f (which -a $cmd | where type == external | get path.0)
       }
 
       # Eval locally, build remotely. Order of args matters
@@ -56,10 +57,8 @@ in
       cp = "cp -iv"; # ask and show progress
       mv = "mv -iv";
       df = "duf";
-      du = "gdu";
       top = "btop";
       htop = "btop";
-      ps = "procs";
       rm = "rip";
       terraform = "tofu";
       svi = "sudo nvim";
