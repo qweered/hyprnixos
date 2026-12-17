@@ -5,7 +5,9 @@
   # CONFIG
   programs.nixcord = {
     enable = true;
-    discord.enable = false;
-    vesktop.enable = true;
+    discord.phoenix = {
+      enable = true;
+      clientMod = "sunbird";
+    };
   };
 }
