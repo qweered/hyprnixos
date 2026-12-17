@@ -49,6 +49,8 @@ patches = [
   "https://github.com/qweered/nixpkgs/pull/8",
   # xdg-utils-nu: init
   "nixpkgs-pr:595518",
+  # t3code: update
+  "nixpkgs-pr:589125",
 ]
 
 #[inputs.nixpkgs-unpatched]
@@ -103,7 +105,7 @@ url = "gh:cachix/git-hooks.nix"
 url = "gh:nix-community/nix-index-database"
 
 [inputs.nixcord]
-url     = "gh:kaylorben/nixcord"
+url     = "gh:4evy/nixcord"
 follows = { nixpkgs-packages = "nixpkgs", nixpkgs-ci = "nixpkgs" }
 
 [inputs.spicetify]
