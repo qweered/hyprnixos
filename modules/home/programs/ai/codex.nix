@@ -53,10 +53,11 @@ let
 in
 {
   programs.codex = {
-    enable = false;
+    enable = true;
     enableMcpIntegration = true;
     settings = {
-      model = "gpt-5.6-sol";
+      model = "gpt-6.3-astra";
+      model_context_window = 500000;
       model_reasoning_effort = "high";
       plan_mode_reasoning_effort = "xhigh";
       service_tier = "fast";
