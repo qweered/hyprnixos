@@ -6,7 +6,6 @@
   ...
 }:
 let
-  # TODO: multiuser
   hyprFiles = config.home-manager.users.qweered.xdg.configFile;
   cursor = config.home-manager.users.qweered.home.pointerCursor;
 in
@@ -23,7 +22,7 @@ in
     defaultSession = "hyprland-uwsm";
     dux-greeter = {
       enable = true;
-      configHome = cfg.users.qweered.homeDirectory;
+      configHome = config.users.users.qweered.home;
       compositor = {
         name = "hyprland";
         customConfig = /* lua */ ''
