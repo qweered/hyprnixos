@@ -43,13 +43,6 @@ let
     };
 in
 {
-  imports = [
-    inputs.den.flakeModules.dendritic
-    inputs.den.flakeOutputs.packages
-    inputs.den.flakeOutputs.checks
-    (inputs.import-tree ./modules/flake)
-  ];
-
+  imports = [ (inputs.import-tree ./modules/flake) ];
   flake.nixosConfigurations = lib.genAttrs hostNames mkHost;
-  den.systems = lib.systems.flakeExposed;
 }
