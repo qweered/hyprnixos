@@ -1,7 +1,10 @@
 { den, inputs, ... }:
 {
   den.aspects.qweered = {
-    includes = [ den.batteries.define-user ];
+    includes = [
+      den.batteries.define-user
+      den.aspects.spotify
+    ];
     user = {
       description = "The only and the greatest admin";
       extraGroups = [
