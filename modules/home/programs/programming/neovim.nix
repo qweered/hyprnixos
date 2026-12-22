@@ -1,12 +1,5 @@
+{ config, ... }:
 {
-  config,
-  inputs,
-  ...
-}:
-
-{
-  imports = [ inputs.nvf.homeModules.default ];
-
   programs.neovide = {
     enable = false; # TODO: configure or drop
     settings = {

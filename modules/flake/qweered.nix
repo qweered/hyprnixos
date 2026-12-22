@@ -18,6 +18,7 @@
     };
     homeManager.imports = (inputs.import-tree.matchNot ".*/hacking/.*").leaves ../home ++ [
       inputs.nix-index-database.homeModules.nix-index
+      inputs.nvf.homeModules.default
     ];
   };
 }
