@@ -1,7 +1,6 @@
 {
   lib,
   osConfig,
-  user,
   ...
 }:
 let
@@ -22,7 +21,7 @@ in
         content = ''
           vars = {
             terminal = "ghostty",
-            keyboard_layouts = ${toLua (lib.concatStringsSep "," user.keyboardLayouts)},
+            keyboard_layouts = ${toLua osConfig.services.xserver.xkb.layout},
             kb_options = ${toLua osConfig.services.xserver.xkb.options},
             monitor_mode = ${toLua osConfig.hardware.facter.detected.monitor.mode},
           }
