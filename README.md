@@ -40,7 +40,7 @@ Keep personal settings such as Git identity and SSH hosts under
 grants `wheel`, `networkmanager` and `keys` membership. Login credentials
 are configured separately, as described [below](#secrets-on-hyprnix).
 
-[`modules/unused/`](modules/unused/) is excluded from discovery.
+Archived configurations live in [`unused/`](unused/), outside the module tree.
 
 ## Formatting and checks
 
@@ -93,7 +93,7 @@ the host key. Update the path rules in `.sops.yaml` when renaming a directory.
 On reinstall, restore the private host key at `/var/lib/ssh/ssh_host_ed25519_key`
 before activation. The login password hash for `qweered` depends on it.
 
-The [previous multi-host setup](modules/unused/sops/) is archived.
+The [previous multi-host setup](unused/sops/) is archived.
 Adding a host or user no longer enrolls it for secrets.
 
 ## Secure Boot (first boot on a new host)
