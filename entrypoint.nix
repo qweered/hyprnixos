@@ -13,10 +13,10 @@ let
 
   # A host is the shared system tree plus its own directory -- the rest of
   # modules/ belongs to someone else: home/ to home-manager (imported by
-  # system/config.nix), users/ to the selected profiles, flake-parts/ to the flake.
+  # system/config.nix), users/ to the selected profiles, flake/ to the flake.
   mkHost =
     name:
-    lib.nixosSystem {
+    inputs.nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
         (inputs.import-tree [
@@ -37,11 +37,17 @@ let
     };
 in
 {
-  imports = [ (inputs.import-tree ./modules/flake-parts) ];
+  imports = [
+    inputs.den.flakeModules.dendritic
+    inputs.den.flakeOutputs.packages
+    inputs.den.flakeOutputs.checks
+    inputs.den.flakeOutputs.devShells
+    (inputs.import-tree ./modules/flake)
+  ];
 
   flake.nixosConfigurations = lib.genAttrs hostNames mkHost;
-  den.systems = inputs.nixpkgs.lib.systems.flakeExposed;
-
-  # TODO: expose options for nixd, needs zed config
-  debug = false;
+  den.systems = lib.systems.flakeExposed;
+  den.lib.onSystems = systems: aspect: { system }: {
+    includes = lib.optional (lib.elem system systems) aspect;
+  };
 }

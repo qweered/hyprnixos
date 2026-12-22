@@ -9,7 +9,7 @@
 * swapspace + zram
 * determinate-nix instead of nix
 * git hooks (nixfmt-rs, deadnix,)
-* flake-parts + plugins + import-tree
+* Den flake outputs + flake-file + import-tree
 
 ## Better apps
 

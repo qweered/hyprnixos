@@ -1,18 +1,21 @@
-{ config, inputs, ... }:
 {
-  imports = [
-    inputs.flake-file.flakeModules.tack
-    inputs.den.flakeModules.dendritic
-  ];
+  config,
+  den,
+  inputs,
+  ...
+}:
+{
+  imports = [ inputs.flake-file.flakeModules.tack ];
 
-  perSystem =
-    { pkgs, ... }:
+  den.schema.flake-system.includes = [ den.aspects.tack ];
+  den.aspects.tack =
+    { system }:
+    let
+      pkgs = inputs.nixpkgs.legacyPackages.${system};
+    in
     {
-      packages = {
-        write-tack = config.flake-file.apps.write-tack pkgs;
-        write-lock = config.flake-file.apps.write-lock pkgs;
-      };
-
+      packages.write-tack = config.flake-file.apps.write-tack pkgs;
+      packages.write-lock = config.flake-file.apps.write-lock pkgs;
       checks.tack = config.flake-file.check-tack pkgs;
     };
 

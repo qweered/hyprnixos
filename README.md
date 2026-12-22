@@ -1,8 +1,7 @@
 # HyprNixOS
 
 A NixOS configuration flake for a Hyprland-based desktop, built with
-[`flake-parts`](https://flake.parts), [`import-tree`](https://github.com/denful/import-tree)
-and [Den](https://github.com/denful/den).
+[Den](https://github.com/denful/den) and [`import-tree`](https://github.com/denful/import-tree).
 
 The active host is [`hyprnix`](modules/hosts/hyprnix) with the
 [`qweered`](modules/users/qweered.nix) user profile. The host directory name
@@ -12,7 +11,7 @@ sets the hostname and the `nixosConfigurations` entry. Only directories with a
 ## Updating inputs
 
 Edit `flake-file.inputs` and `flake-file.tack` in
-[`modules/flake-parts/flake-file.nix`](modules/flake-parts/flake-file.nix).
+[`modules/flake/flake-file.nix`](modules/flake/flake-file.nix).
 [`flake-file`](https://github.com/denful/flake-file) generates `.tack/pins.toml`,
 and [Tack](https://github.com/manic-systems/tack) locks the revisions in
 `.tack/pins.lock.json`. Keep both files in Git.
