@@ -2,14 +2,12 @@
   pkgs,
   config,
   lib,
-  user,
   ...
 }:
 let
-  inherit (user) flakeDirectory homeDirectory;
-  projectsDirectory = "${homeDirectory}/Projects";
+  projectsDirectory = "${config.home.homeDirectory}/Projects";
   trustedProjects = [
-    flakeDirectory
+    config.programs.nh.flake
     projectsDirectory
   ]
   ++ map (path: "${projectsDirectory}/${path}") [
