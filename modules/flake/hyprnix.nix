@@ -3,6 +3,7 @@
   den.aspects.hyprnix = {
     includes = [
       den.batteries.hostname
+      den.aspects.nixpkgs
       den.aspects.sops
     ];
     nixos =
@@ -18,7 +19,6 @@
             inputs.ncro.nixosModules.ncro
             inputs.ucodenix.nixosModules.default
           ];
-        _module.args.inputs = inputs;
         hardware.facter.reportPath = ../hosts/hyprnix/facter.json;
         users.mutableUsers = false;
         users.defaultUserShell = pkgs.nushell;

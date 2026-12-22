@@ -1,8 +1,4 @@
-{
-  config,
-  inputs,
-  ...
-}:
+{ config, ... }:
 {
   nixpkgs.config = {
     allowAliases = false;
@@ -21,7 +17,6 @@
   };
 
   nix = {
-    package = inputs.determinate.packages.${config.hardware.facter.report.system}.default;
     channel.enable = false;
 
     # NOTE: improve desktop responsiveness when updating the system, configure for low end devices
