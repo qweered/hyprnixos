@@ -95,9 +95,21 @@ nix run nixpkgs#sops -- modules/hosts/hyprnix/secrets.yaml
 nix run nixpkgs#sops -- modules/users/qweered/secrets.yaml
 ```
 
-Each host or user keeps its encrypted `secrets.yaml` beside its `default.nix`.
-Declare machine credentials in [the host entry](modules/hosts/hyprnix/default.nix)
-and account credentials in [the user entry](modules/users/qweered/default.nix).
+The [creation batteries](modules/flake/batteries.nix) use
+[evaml](https://github.com/TheDSCPL/evaml) to read the top-level keys of
+each encrypted `secrets.yaml` at evaluation time. They skip SOPS metadata
+(`sops`). A missing file means the host or account has no secrets.
+
+Every other top-level key is installed automatically. Keep the file flat
+and include only secrets intended for that host or account.
+
+- Host secrets default to root ownership. Set individual permissions in
+  the [host entry](modules/hosts/hyprnix/default.nix).
+- User secrets belong to the account and appear under
+  `/run/secrets/<username>/`.
+- The user key `password` is reserved for a NixOS login hash. It stays
+  root-owned and is available before account creation. Darwin skips it.
+
 The [SOPS aspect](modules/aspects/system/sops.nix) loads sops-nix and configures
 the host key. Update the path rules in `.sops.yaml` when renaming a directory.
 
