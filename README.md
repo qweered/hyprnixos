@@ -5,14 +5,28 @@ A NixOS configuration flake for a Hyprland-based desktop, built with
 
 The directory names under [`modules/hosts/`](modules/hosts/) and
 [`modules/users/`](modules/users/) determine host and account names.
-Each `default.nix` reads its directory name with `builtins.baseNameOf ./.`.
 The [host](modules/hosts/hyprnix/default.nix) reads the system identifier
-from its `facter.json` and loads local NixOS modules from `nixos/`.
-The [user](modules/users/qweered/default.nix) loads personal
-Home Manager modules from `homeManager/`.
+from its `facter.json`.
 
-Host membership is explicit. When renaming a host, update its references
-in users' `hosts` lists.
+The [flake](flake.nix) imports all of [modules/](modules/) with one
+`import-tree` call. The [namespace module](modules/flake/namespaces.nix)
+groups `host` and `user` definitions by the name of the directory containing
+each file. For example, `host.nixos` in [hardware.nix](modules/hosts/hyprnix/hardware.nix)
+contributes to `den.ful.host.hyprnix`, and `user.homeManager` in
+[git.nix](modules/users/qweered/git.nix) contributes to `den.ful.user.qweered`.
+The [creation batteries](modules/flake/batteries.nix) select these aspects
+explicitly so a user named `admin` won't automatically receive the shared
+`den.aspects.admin`.
+
+- `den.hosts = den.batteries.create-nixos ./.;` registers a
+  NixOS host with the architecture from the report.
+- `den.hosts = den.batteries.create-darwin ./. "aarch64-darwin";` registers
+  a Mac. Add the nix-darwin flake as `inputs.darwin` before using it.
+  Set `user.homeManager.home.stateVersion` explicitly for Mac accounts.
+- `den.users = den.batteries.create-home ./. [ "hyprnix" ];` registers an
+  account with Home Manager on the listed hosts.
+
+When renaming a host, update the host lists passed to `create-home`.
 
 ## Adding a user
 
@@ -21,15 +35,12 @@ Create `modules/users/alice/default.nix` and add it to Git.
 ```nix
 { den, ... }:
 {
-  den.users.${builtins.baseNameOf ./.} = {
-    hosts = [ "hyprnix" ];
-    classes = [ "homeManager" ];
-    aspect.includes = [
-      den.batteries.define-user
-      den.aspects.terminal
-      den.aspects.development
-    ];
-  };
+  den.users = den.batteries.create-home ./. [ "hyprnix" ];
+
+  user.includes = [
+    den.aspects.terminal
+    den.aspects.development
+  ];
 }
 ```
 
