@@ -87,8 +87,11 @@ updating any pins. To run just this check on x86_64 Linux, use
 
 ## Secrets on hyprnix
 
-[`.sops.yaml`](.sops.yaml) is maintained by hand. Both files use the admin
-GPG key and the age recipient derived from the SSH host key on `hyprnix`.
+[`.sops.yaml`](.sops.yaml) matches `modules/hosts/<host>/secrets.yaml` and
+`modules/users/<user>/secrets.yaml` for all hosts and users. The rule encrypts new
+files for the admin GPG key and the age recipient of `hyprnix`. For a host
+with its own SSH key, put a host-specific rule with its age recipient
+before the general rule.
 
 ```bash
 nix run nixpkgs#sops -- modules/hosts/hyprnix/secrets.yaml
@@ -111,13 +114,12 @@ and include only secrets intended for that host or account.
   root-owned and is available before account creation. Darwin skips it.
 
 The [SOPS aspect](modules/aspects/system/sops.nix) loads sops-nix and configures
-the host key. Update the path rules in `.sops.yaml` when renaming a directory.
+the host key.
 
 On reinstall, restore the private host key at `/var/lib/ssh/ssh_host_ed25519_key`
 before activation. The login password hash for `qweered` depends on it.
 
 The [previous multi-host setup](unused/sops/) is archived.
-Adding a host or user no longer enrolls it for secrets.
 
 ## Secure Boot (first boot on a new host)
 
