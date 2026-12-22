@@ -1,7 +1,6 @@
 { den, inputs, ... }:
 let
   name = builtins.baseNameOf ./.;
-  userSecrets = ../../../secrets/users/qweered.yaml;
 in
 {
   den.users.${name} = {
@@ -39,12 +38,12 @@ in
       nixos = { config, ... }: {
         sops.secrets = {
           "${name}/password" = {
-            sopsFile = userSecrets;
+            sopsFile = ./secrets.yaml;
             key = "password";
             neededForUsers = true;
           };
           "${name}/context7-api-key" = {
-            sopsFile = userSecrets;
+            sopsFile = ./secrets.yaml;
             key = "context7-api-key";
             owner = name;
           };

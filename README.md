@@ -81,7 +81,7 @@ GPG key and the age recipient derived from the SSH host key on `hyprnix`.
 
 ```bash
 nix run nixpkgs#sops -- secrets/common.yaml
-nix run nixpkgs#sops -- secrets/users/qweered.yaml
+nix run nixpkgs#sops -- modules/users/qweered/secrets.yaml
 ```
 
 Declare shared secrets in [the SOPS aspect](modules/aspects/system/sops.nix)
