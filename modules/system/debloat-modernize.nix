@@ -19,7 +19,7 @@
   # /etc becomes a read-only overlayfs generated from the nix config, masking
   # anything install-time that lived on the mutable /etc. Keep such state
   # elsewhere -- e.g. the sops host key on /var/lib, see
-  # modules/hosts/hyprnix/sops.nix.
+  # modules/flake/sops.nix.
   #
   # `mutable = false` stacks no upperdir over the erofs lowerdirs, so nothing
   # writes /etc at runtime. Note the overlay shadows the on-disk /etc rather

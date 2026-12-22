@@ -1,4 +1,9 @@
-{ inputs, lib, ... }:
+{
+  den,
+  inputs,
+  lib,
+  ...
+}:
 let
   hostsDir = ./modules/hosts;
   usersDir = ./modules/users;
@@ -23,6 +28,7 @@ let
           ./modules/system
           (hostsDir + "/${name}")
         ])
+        (den.lib.aspects.resolve "nixos" den.aspects.sops)
         inputs.disko.nixosModules.disko # needed for every host
         ({ cfg, ... }: {
           hyprnixos.users = lib.genAttrs cfg.userProfiles (user: import (usersDir + "/${user}.nix"));

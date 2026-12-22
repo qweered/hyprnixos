@@ -46,11 +46,11 @@ updating any pins. To run just this check on x86_64 Linux, use
 GPG key and the age recipient derived from the SSH host key on `hyprnix`.
 
 ```bash
-sops secrets/common.yaml
-sops secrets/users/qweered.yaml
+nix run nixpkgs#sops -- secrets/common.yaml
+nix run nixpkgs#sops -- secrets/users/qweered.yaml
 ```
 
-Declare keys and permissions in [the host SOPS module](modules/hosts/hyprnix/sops.nix).
+Declare keys and permissions in [the SOPS aspect](modules/flake/sops.nix).
 On reinstall, restore the private host key at `/var/lib/ssh/ssh_host_ed25519_key`
 before activation. The login password hash for `qweered` depends on it.
 
