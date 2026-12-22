@@ -1,5 +1,6 @@
 [lint]
 select = ["all"]
+ignore = ["unqualified-lib-function"]
 
 # Keep generated files out of editor diagnostics and standalone nib checks.
 [[lint.overrides]]
