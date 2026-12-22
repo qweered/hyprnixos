@@ -1,7 +1,8 @@
 # HyprNixOS
 
 A NixOS configuration flake for a Hyprland-based desktop, built with
-[`flake-parts`](https://flake.parts) and [`import-tree`](https://github.com/vic/import-tree).
+[`flake-parts`](https://flake.parts), [`import-tree`](https://github.com/denful/import-tree)
+and [Den](https://github.com/denful/den).
 
 Every sub-directory of `modules/hosts/` is a host: its name becomes the
 `nixosConfiguration` (and hostname), and its private modules live alongside it.
@@ -9,6 +10,24 @@ Everything else under `modules/` is shared across all hosts. CPU/GPU variant
 files (e.g. `modules/system/hardware/cpu/amd.nix`) are auto-selected per host
 from the `cpu`/`gpu` options, and each host picks its desktop with the
 `desktop` option (`hyprland` or `kde`).
+
+## Updating inputs
+
+Edit `flake-file.inputs` and `flake-file.tack` in
+[`modules/flake-parts/flake-file.nix`](modules/flake-parts/flake-file.nix).
+[`flake-file`](https://github.com/denful/flake-file) generates `.tack/pins.toml`,
+and [Tack](https://github.com/manic-systems/tack) locks the revisions in
+`.tack/pins.lock.json`. Keep both files in Git.
+
+Run from the repository root. Omit the input names to update all unfrozen pins.
+
+```bash
+nix run .#write-lock -- den flake-file
+```
+
+`nix flake check` compares `.tack/pins.toml` with the generated file without
+updating any pins. To run just this check on x86_64 Linux, use
+`nix build --no-link .#checks.x86_64-linux.tack`.
 
 ## Installing on a new host
 

@@ -79,7 +79,7 @@ in
   imports = [ (inputs.import-tree ./modules/flake-parts) ];
 
   flake.nixosConfigurations = lib.genAttrs hostNames mkHost;
-  systems = inputs.nixpkgs.lib.systems.flakeExposed;
+  den.systems = inputs.nixpkgs.lib.systems.flakeExposed;
 
   # TODO: expose options for nixd, needs zed config
   debug = false;

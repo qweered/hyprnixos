@@ -2,13 +2,15 @@
   "$declared": {
     "cade": "github:manic-systems/cade",
     "declarative-flatpak": "github:in-a-dil-emma/declarative-flatpak/latest",
+    "den": "github:denful/den/main",
     "determinate": "https://flakehub.com/f/DeterminateSystems/nix-src/*",
     "disko": "github:nix-community/disko",
     "flake-compat": "github:NixOS/flake-compat",
+    "flake-file": "github:denful/flake-file/main",
     "flake-parts": "github:hercules-ci/flake-parts",
     "git-hooks": "github:cachix/git-hooks.nix",
     "home-manager": "github:nix-community/home-manager",
-    "import-tree": "github:denful/import-tree/latest",
+    "import-tree": "github:denful/import-tree",
     "llm-agents": "github:numtide/llm-agents.nix",
     "ncro": "github:manic-systems/ncro",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
@@ -40,6 +42,15 @@
     "lastModified": 1796301679,
     "public": true
   },
+  "den": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "den",
+    "rev": "dcf1c4fcc3d1c3421e4b88438754a9446a8b40fc",
+    "narHash": "sha256-lZu1VIgl+hVElsQyh0NmyjDZ64QNMN+8SbDuvza2Etw=",
+    "lastModified": 1797898594,
+    "public": true
+  },
   "determinate": {
     "type": "tarball",
     "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/nix-src/3.25.0/01a261e8-9ff1-7043-a865-d8f34f23fe08/source.tar.gz?rev=c767ae7a4446ed6ab469bd44b3850ea11bb91bb2&revCount=28190",
@@ -62,6 +73,30 @@
     "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
     "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
     "lastModified": 1767039857
+  },
+  "flake-file": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "flake-file",
+    "rev": "14e9d8273253aaa23477b3b2ac039db6922f307a",
+    "narHash": "sha256-AShOpvtpN9K0AfevWIlV6yjnL6Nb2tUsp4gjPVqs6t8=",
+    "lastModified": 1796241694,
+    "public": true,
+    "patched": {
+      "path": "/nix/store/krr4yyd3hag6miycbxrfhd3i2bkdscqa-source",
+      "narHash": "sha256-nyYdBtdRZJdXotqu60KUFB7YvReAEswjGzkTpsks3zs=",
+      "lastModified": 1796241694,
+      "patches": [
+        {
+          "source": "https://github.com/denful/flake-file/pull/160",
+          "url": "https://github.com/denful/flake-file/pull/160",
+          "file": "patches/flake-file/pr-160.patch",
+          "sha256": "a1bcf6bb7a5acb211c3c26ca55d2fedba72e631ea61960b93bfd207980ef0ccd",
+          "head": "5321e5a21bb384ee7529c7cd3baf6d74dfc39d37"
+        }
+      ],
+      "diff": "14d0e553214529d504e12be3c41f3ccdf3d7a6a318b13521b8e21c7b42f4b8ad"
+    }
   },
   "flake-parts": {
     "type": "github",
@@ -96,7 +131,8 @@
     "repo": "import-tree",
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
-    "lastModified": 1788467110
+    "lastModified": 1788467110,
+    "public": true
   },
   "llm-agents": {
     "type": "github",
