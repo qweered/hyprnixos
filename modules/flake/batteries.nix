@@ -47,6 +47,12 @@ in
         };
       };
 
+    create-darwin =
+      dir: system:
+      createHost dir system {
+        darwin.home-manager = homeManager;
+      };
+
     create-home =
       dir: hosts:
       let
