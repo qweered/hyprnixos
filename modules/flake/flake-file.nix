@@ -90,6 +90,7 @@
       };
 
       home-manager.url = "gh:nix-community/home-manager";
+      evaml.url = "gh:TheDSCPL/evaml";
       flake-compat.url = "gh:NixOS/flake-compat";
       disko.url = "gh:nix-community/disko";
       nvf.url = "gh:notashelf/nvf";

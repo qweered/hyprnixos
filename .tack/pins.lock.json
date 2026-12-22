@@ -5,6 +5,7 @@
     "den": "github:denful/den/main",
     "determinate": "https://flakehub.com/f/DeterminateSystems/nix-src/*",
     "disko": "github:nix-community/disko",
+    "evaml": "github:TheDSCPL/evaml",
     "flake-compat": "github:NixOS/flake-compat",
     "flake-file": "github:denful/flake-file/main",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -63,6 +64,15 @@
     "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
     "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
     "lastModified": 1797831594,
+    "public": true
+  },
+  "evaml": {
+    "type": "github",
+    "owner": "TheDSCPL",
+    "repo": "evaml",
+    "rev": "7c05e59ec08428173c73d540a4f4705d8372c744",
+    "narHash": "sha256-Bmmz8otLHiR5ywilCn74YGm/MTETgIR64cqh5hJ/vHY=",
+    "lastModified": 1797929322,
     "public": true
   },
   "flake-compat": {

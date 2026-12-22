@@ -34,6 +34,9 @@ omit_inputs = ["nixpkgs-23-11", "nixpkgs-regression"]
 [inputs.disko]
 url = "gh:nix-community/disko"
 
+[inputs.evaml]
+url = "gh:TheDSCPL/evaml"
+
 [inputs.flake-compat]
 url = "gh:NixOS/flake-compat"
 
