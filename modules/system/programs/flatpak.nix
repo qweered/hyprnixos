@@ -1,8 +1,5 @@
-{ inputs, ... }:
 {
   # NOTE: Have to be in system for now https://github.com/nix-community/home-manager/issues/4621
-  imports = [ inputs.declarative-flatpak.nixosModules.default ];
-
   # over nix-flatpak (actually declarative)
   services.flatpak = {
     enable = false;

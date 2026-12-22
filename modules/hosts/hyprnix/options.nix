@@ -4,6 +4,5 @@
     kernelFlavour = "bore-lto"; # or rt-bore-lto
     sessions = [ "hyprland" ];
     secureBootConfigured = true;
-    userProfiles = [ "qweered" ];
   };
 }

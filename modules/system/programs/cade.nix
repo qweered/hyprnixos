@@ -1,9 +1,3 @@
-{ inputs, ... }:
-
 {
-  imports = [ inputs.cade.nixosModules.default ];
-
-  programs.cade = {
-    enable = true;
-  };
+  programs.cade.enable = true;
 }

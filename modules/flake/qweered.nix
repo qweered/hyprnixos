@@ -1,0 +1,21 @@
+{ den, inputs, ... }:
+{
+  den.aspects.qweered = {
+    includes = [ den.batteries.define-user ];
+    user = {
+      description = "The only and the greatest admin";
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "libvirtd"
+        "audio"
+        "video"
+        "input"
+        "podman"
+        "adbusers"
+        "keys" # read group-gated sops secrets
+      ];
+    };
+    homeManager.imports = (inputs.import-tree.matchNot ".*/hacking/.*").leaves ../home;
+  };
+}

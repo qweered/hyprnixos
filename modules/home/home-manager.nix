@@ -1,6 +1,5 @@
 {
   config,
-  user,
   osConfig,
   ...
 }:
@@ -13,8 +12,6 @@
   home = {
     enableNixpkgsReleaseCheck = false; # flake keep it in sync, produces annoying warning right after release
     inherit (osConfig.system) stateVersion;
-    inherit (user) homeDirectory;
-    username = user.name;
     sessionVariables = {
       # for nix shell, nix run, etc. https://github.com/NixOS/nix/issues/9875
       NIXPKGS_ALLOW_INSECURE = "1";

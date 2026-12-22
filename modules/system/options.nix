@@ -16,16 +16,6 @@
       example = [ "hyprland" ];
       description = "Desktop environments and window managers to install; the greeter offers one session per entry.";
     };
-    userProfiles = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
-      example = [ "qweered" ];
-      description = ''
-        Names of `modules/users/<name>.nix` profiles this host runs. Each one
-        becomes a normal user account with a home-manager configuration importing
-        the shared `modules/home` tree, and populates `users.<name>` below.
-      '';
-    };
     secureBootConfigured = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -56,67 +46,6 @@
         without any `-x86_64-vN` suffix: that is derived from the facter report.
         `-lto` variants are the same tree built with Clang+ThinLTO.
       '';
-    };
-    users = lib.mkOption {
-      readOnly = true;
-      example = {
-        qweered = { };
-      };
-      description = ''
-        The profiles named by `userProfiles`, keyed by username and read back for
-        their details (shell, browser, home directory, ...). Set by the generated
-        users module in entrypoint.nix, not by hand.
-      '';
-      type = lib.types.attrsOf (
-        lib.types.submodule (
-          { name, ... }:
-          {
-            options = {
-              name = lib.mkOption {
-                type = lib.types.str;
-                default = name;
-                description = "Username; defaults to the attribute name.";
-              };
-              description = lib.mkOption {
-                type = lib.types.str;
-                description = "GECOS description of the user.";
-              };
-              groups = lib.mkOption {
-                type = lib.types.listOf lib.types.str;
-                default = [ ];
-                description = "Additional groups to add the user to, on top of system defaults.";
-              };
-              browser = lib.mkOption {
-                type = lib.types.enum (lib.map (lib.removeSuffix ".nix") (lib.attrNames (builtins.readDir ../home/programs/browsers)));
-                example = "vivaldi";
-                description = "Preferred web browser; installed for this user and exported as $BROWSER in their session.";
-              };
-              keyboardLayouts = lib.mkOption {
-                type = lib.types.listOf lib.types.str;
-                default = [
-                  "us"
-                  "ru"
-                ];
-                example = [
-                  "canary"
-                  "rus_canary"
-                ];
-                description = "XKB layouts this user types in, most-preferred first. Merged with the other profiles' into services.xserver.xkb.layout.";
-              };
-              homeDirectory = lib.mkOption {
-                type = lib.types.str;
-                default = "/home/${name}";
-                description = "Home directory of the user.";
-              };
-              flakeDirectory = lib.mkOption {
-                type = lib.types.str;
-                default = "/home/${name}/hyprnixos";
-                description = "Path to this user's clone of the flake.";
-              };
-            };
-          }
-        )
-      );
     };
   };
 

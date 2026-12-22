@@ -1,6 +1,5 @@
 {
   lib,
-  inputs,
   config,
   ...
 }:
@@ -62,8 +61,6 @@ let
   keys = map (c: lib.head (lib.attrValues c)) caches;
 in
 {
-  imports = [ inputs.ncro.nixosModules.ncro ];
-
   services.ncro = {
     enable = true;
     settings = {

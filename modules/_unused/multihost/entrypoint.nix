@@ -1,9 +1,4 @@
-{
-  den,
-  inputs,
-  lib,
-  ...
-}:
+{ inputs, lib, ... }:
 let
   hostsDir = ./modules/hosts;
   usersDir = ./modules/users;
@@ -28,7 +23,6 @@ let
           ./modules/system
           (hostsDir + "/${name}")
         ])
-        (den.lib.aspects.resolve "nixos" den.aspects.sops)
         inputs.disko.nixosModules.disko # needed for every host
         ({ cfg, ... }: {
           hyprnixos.users = lib.genAttrs cfg.userProfiles (user: import (usersDir + "/${user}.nix"));
@@ -43,6 +37,13 @@ let
     };
 in
 {
-  imports = [ (inputs.import-tree ./modules/flake) ];
+  imports = [
+    inputs.den.flakeModules.dendritic
+    inputs.den.flakeOutputs.packages
+    inputs.den.flakeOutputs.checks
+    (inputs.import-tree ./modules/flake)
+  ];
+
   flake.nixosConfigurations = lib.genAttrs hostNames mkHost;
+  den.systems = lib.systems.flakeExposed;
 }

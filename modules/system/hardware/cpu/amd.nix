@@ -1,5 +1,4 @@
 {
-  inputs,
   config,
   lib,
   ...
@@ -21,8 +20,6 @@ let
     lib.fixedWidthString 8 "0" (lib.toHexString eax);
 in
 {
-  imports = [ inputs.ucodenix.nixosModules.default ];
-
   config = lib.mkIf isAmd {
     # Explicit: facter derives this from enableRedistributableFirmware, so a host
     # that trims firmware (hyprnix) would silently lose microcode updates.
