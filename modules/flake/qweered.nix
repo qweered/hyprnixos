@@ -4,6 +4,7 @@
     includes = [
       den.batteries.define-user
       den.aspects.spotify
+      den.aspects.discord
     ];
     user = {
       description = "The only and the greatest admin";
