@@ -4,7 +4,7 @@
   ...
 }:
 let
-  inherit (den.ful) host;
+  inherit (den.ful) host user;
   createHost =
     dir: system: platform:
     let
@@ -47,5 +47,28 @@ in
         };
       };
 
+    create-home =
+      dir: hosts:
+      let
+        name = baseNameOf dir;
+      in
+      {
+        ${name} = {
+          inherit hosts;
+          classes = [ "homeManager" ];
+          aspect = {
+            # Keep Den from deduplicating different users' OS settings.
+            name = "home/${name}";
+            includes = [
+              den.batteries.define-user
+              user.${name}
+            ];
+            homeManager = { osConfig, pkgs, ... }: {
+              # Darwin's numeric state version isn't a Home Manager release.
+              home.stateVersion = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (lib.mkDefault osConfig.system.stateVersion);
+            };
+          };
+        };
+      };
   };
 }
