@@ -49,6 +49,8 @@ patches = [
   "https://github.com/qweered/nixpkgs/pull/8",
   # xdg-utils-nu: init
   "nixpkgs-pr:595518",
+  # t3code: use nixpkgs Chromium for browser previews (required by #589125)
+  "nixpkgs-pr:582335",
   # t3code: update
   "nixpkgs-pr:589125",
 ]

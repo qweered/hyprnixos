@@ -1,288 +1,34 @@
-diff --git a/pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch b/pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch
-new file mode 100644
---- /dev/null
-+++ b/pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch
-@@ -0,0 +1,244 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 4e82cce..6c0da17 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -578,9 +578,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "fancy-regex"
-+-version = "0.19.0"
-++version = "0.20.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "476de73bddf2ef8490aa4ee8f1cf40b430bf1d56c48c22080e5186952cd580e6"
-++checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
-+ dependencies = [
-+  "bit-set",
-+  "regex-automata",
-+@@ -859,9 +859,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "lean_string"
-+-version = "0.7.0"
-++version = "0.8.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "d8899d72720b5241f886495ea979d9641ebeec862248f5b65236c659670df9e6"
-++checksum = "814388560189061a39bf531f64afd9a036371e58edaf8566bd9ac4b8b0b823f0"
-+ dependencies = [
-+  "castaway",
-+  "itoa",
-+@@ -871,9 +871,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "libc"
-+-version = "0.2.186"
-++version = "0.2.191"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
-++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-+ 
-+ [[package]]
-+ name = "libdbus-sys"
-+@@ -943,9 +943,9 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
-+ 
-+ [[package]]
-+ name = "lru"
-+-version = "0.18.5"
-++version = "0.19.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
-++checksum = "d4e2a1b977b42ee8b53a2a4adbd1183431c493f1d1960b7ccd893e2f0b9407ba"
-+ dependencies = [
-+  "hashbrown",
-+ ]
-+@@ -1070,9 +1070,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-config"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "3cf2614395b32b611aab1144863d74a00cc88a58ce613f4c37fb00685be676da"
-++checksum = "6516fe8ceb833969614d92908f6f19548ff1ce250b807b3aee5cd55c951a10e8"
-+ dependencies = [
-+  "derive_more",
-+  "derive_setters",
-+@@ -1084,9 +1084,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-derive-value"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "f8afb8851aef3f821c99450af47563ebf477da7d8e0191332c3253cbca038cf5"
-++checksum = "0ed50a57cd367d53474ebe422948e86231ad5827cee72978ef772c150d2a6a17"
-+ dependencies = [
-+  "heck",
-+  "proc-macro-error3",
-+@@ -1097,9 +1097,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-engine"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "9624a038a70668003d9ef579c9d58c5c6b7c4b71e91518441ca51e004367d01e"
-++checksum = "f61e90191eaa7c0b7a979e6e935ae9970a6e9fef5d69140b97296064b97def34"
-+ dependencies = [
-+  "fancy-regex",
-+  "log",
-+@@ -1112,9 +1112,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-experimental"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "8900751ec5ddae2757ec9f8095b7c11ab470e84e689b2ff8ac4d945b4f2f4ef0"
-++checksum = "a4111afa74b8f4ad41cdf6b4aad87cf59e5731cc7149b54ec4a5a53f5b0c9c52"
-+ dependencies = [
-+  "itertools 0.15.0",
-+  "thiserror 2.0.20",
-+@@ -1122,9 +1122,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-glob"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "562d41b0098df79d66e5a47537744ea901954260c23e7515f2117ebac6246fad"
-++checksum = "3aae141d5ffc15e59d30390008e05bb5473d78c9355421fec35aafb15f2be0bb"
-+ dependencies = [
-+  "anyhow",
-+  "log",
-+@@ -1134,9 +1134,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-path"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "0909df2d047a887b37329b463d1a852246d40900bfd244f93ce32f4e3e3be7d3"
-++checksum = "8fc326ae23f2a7be09df9be157da4f9f44e3d72f23e80a8d035a41d82b9c8e01"
-+ dependencies = [
-+  "dirs",
-+  "omnipath",
-+@@ -1146,9 +1146,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-plugin"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "29b649a9d45986b131aab57bdb0a8784960f9dc124add1bda06f088c7376b410"
-++checksum = "092c52aa37a3f1b205e9adf5b03d14b3fc9fab1228c5dbab02d6f09c10d0d1bb"
-+ dependencies = [
-+  "log",
-+  "nix",
-+@@ -1162,9 +1162,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-plugin-core"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "fd20c167e7cebb67073c43f6812d7d9c83ea195143eae53619323ae4a4ec60db"
-++checksum = "9e262196427aa75680c7a93c15907a4db74fd1b3e544b289387e99505eb81bbf"
-+ dependencies = [
-+  "interprocess",
-+  "log",
-+@@ -1179,9 +1179,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-plugin-protocol"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "7fd0f06dff8d83274e19ed25af59204fb3b6e924c931636bb1a2745d88ac8458"
-++checksum = "4c8c2afa925535bf9c425a8ea8a7b0c8f7eae7a3ab96097d7d197b241898149c"
-+ dependencies = [
-+  "nu-protocol",
-+  "nu-utils",
-+@@ -1193,9 +1193,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-protocol"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "5516ed558d0e31509c62b41fabe4f7f08c9161ff9a77131f9320f1187cc9015c"
-++checksum = "2de097ebb326f231d87b36af9fd2e95582fac1a14ddbb197e9384cf42a8a3353"
-+ dependencies = [
-+  "brotli",
-+  "bstr",
-+@@ -1209,6 +1209,7 @@ dependencies = [
-+  "heck",
-+  "humantime",
-+  "indexmap",
-++ "itertools 0.15.0",
-+  "log",
-+  "lru",
-+  "memchr",
-+@@ -1224,6 +1225,7 @@ dependencies = [
-+  "num-format",
-+  "os_pipe",
-+  "rmp-serde",
-++ "rustc-hash",
-+  "semver",
-+  "serde",
-+  "serde_json",
-+@@ -1239,11 +1241,10 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-system"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "a5b98a8adf1e469b19c80d24253f6c6de2685a3c358b56ae5b55629c55185657"
-++checksum = "ccbdf0d1243db80d99c969f2a1155d9f0b113feeff69c39b6f498651f32e0662"
-+ dependencies = [
-+- "chrono",
-+  "itertools 0.15.0",
-+  "libc",
-+  "libproc",
-+@@ -1261,9 +1262,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-utils"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "84f521367a3e9a70ce78759106801961f108f1bad9b80ec9195fcb5eec3a1d85"
-++checksum = "a00875ad38bccea3c23e50716ec10725e56ca79df19663c166c2d6ce27a17fbb"
-+ dependencies = [
-+  "byteyarn",
-+  "crossterm",
-+diff --git a/nu_plugin_dbus/Cargo.toml b/nu_plugin_dbus/Cargo.toml
-+index a8e0470..e5af466 100644
-+--- a/nu_plugin_dbus/Cargo.toml
-++++ b/nu_plugin_dbus/Cargo.toml
-+@@ -13,8 +13,8 @@ readme                 = "../../README.md"
-+ 
-+ [dependencies]
-+ dbus         = "0.9.12"
-+-nu-plugin    = "0.116.1"
-+-nu-protocol  = { features = [ "plugin" ], version = "0.116.1" }
-++nu-plugin    = "0.117.0"
-++nu-protocol  = { features = [ "plugin" ], version = "0.117.0" }
-+ serde        = { features = [ "derive" ], version = "1.0.228" }
-+ serde-xml-rs = "0.8.2"
-+ 
-+diff --git a/nu_plugin_xdg/Cargo.toml b/nu_plugin_xdg/Cargo.toml
-+index 35b3d72..7d75bfe 100644
-+--- a/nu_plugin_xdg/Cargo.toml
-++++ b/nu_plugin_xdg/Cargo.toml
-+@@ -12,8 +12,8 @@ repository             = "https://github.com/manic-systems/xdg-utils.nu"
-+ readme                 = "../../README.md"
-+ 
-+ [dependencies]
-+-nu-plugin   = "0.116.1"
-+-nu-protocol = { features = [ "plugin" ], version = "0.116.1" }
-++nu-plugin   = "0.117.0"
-++nu-protocol = { features = [ "plugin" ], version = "0.117.0" }
-+ xdg-core    = { path = "../xdg-core" }
-+ 
-+ [lints]
 diff --git a/pkgs/by-name/nu/nushell/plugins/dbus/package.nix b/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
 --- a/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
 +++ b/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
-@@ -3,7 +3,6 @@
+@@ -3,38 +3,41 @@
    lib,
    rustPlatform,
    pkg-config,
 -  nix-update-script,
-   fetchFromGitHub,
+-  fetchFromGitHub,
++  xdg-utils-nu,
    dbus,
  }:
-@@ -10,31 +9,42 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "nu_plugin_dbus";
 -  version = "0.14.0";
-+  version = "0.1.0-unstable-2026-11-09";
++  inherit (xdg-utils-nu)
++    version
++    src
++    cargoDeps
++    ;
  
-   src = fetchFromGitHub {
+-  src = fetchFromGitHub {
 -    owner = "devyn";
 -    repo = "nu_plugin_dbus";
 -    tag = finalAttrs.version;
 -    hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
-+    owner = "manic-systems";
-+    repo = "xdg-utils.nu";
-+    rev = "e4541a6ac913bd271e4af643864b66ab9792a906";
-+    hash = "sha256-bn0+cdlefJhWJR0jNPJIM2dNhpPiX7SRsMuwqzegpEA=";
-   };
+-  };
++  sourceRoot = "${finalAttrs.src.name}/plugins";
  
 -  cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
-+  sourceRoot = "${finalAttrs.src.name}/plugins";
-+
-+  cargoPatches = [ ./bump-nu-0.117.patch ];
-+
-+  cargoHash = "sha256-XI1qHyK3NqYsNljkBspWzjchJNP5kgTAeijOPidpQjY=";
-+
 +  cargoBuildFlags = [
 +    "-p"
 +    "nu_plugin_dbus"
@@ -325,283 +71,27 @@ diff --git a/pkgs/by-name/nu/nushell/plugins/default.nix b/pkgs/by-name/nu/nushe
  }
  // lib.optionalAttrs config.allowAliases {
    semver = throw "nushellPlugins.semver is EOL as starting with 0.114.0, nushell natively supports semver values."; # Added 2026-08-27
-diff --git a/pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch b/pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch
-new file mode 100644
---- /dev/null
-+++ b/pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch
-@@ -0,0 +1,244 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 4e82cce..6c0da17 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -578,9 +578,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "fancy-regex"
-+-version = "0.19.0"
-++version = "0.20.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "476de73bddf2ef8490aa4ee8f1cf40b430bf1d56c48c22080e5186952cd580e6"
-++checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
-+ dependencies = [
-+  "bit-set",
-+  "regex-automata",
-+@@ -859,9 +859,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "lean_string"
-+-version = "0.7.0"
-++version = "0.8.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "d8899d72720b5241f886495ea979d9641ebeec862248f5b65236c659670df9e6"
-++checksum = "814388560189061a39bf531f64afd9a036371e58edaf8566bd9ac4b8b0b823f0"
-+ dependencies = [
-+  "castaway",
-+  "itoa",
-+@@ -871,9 +871,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "libc"
-+-version = "0.2.186"
-++version = "0.2.191"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
-++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-+ 
-+ [[package]]
-+ name = "libdbus-sys"
-+@@ -943,9 +943,9 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
-+ 
-+ [[package]]
-+ name = "lru"
-+-version = "0.18.5"
-++version = "0.19.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
-++checksum = "d4e2a1b977b42ee8b53a2a4adbd1183431c493f1d1960b7ccd893e2f0b9407ba"
-+ dependencies = [
-+  "hashbrown",
-+ ]
-+@@ -1070,9 +1070,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-config"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "3cf2614395b32b611aab1144863d74a00cc88a58ce613f4c37fb00685be676da"
-++checksum = "6516fe8ceb833969614d92908f6f19548ff1ce250b807b3aee5cd55c951a10e8"
-+ dependencies = [
-+  "derive_more",
-+  "derive_setters",
-+@@ -1084,9 +1084,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-derive-value"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "f8afb8851aef3f821c99450af47563ebf477da7d8e0191332c3253cbca038cf5"
-++checksum = "0ed50a57cd367d53474ebe422948e86231ad5827cee72978ef772c150d2a6a17"
-+ dependencies = [
-+  "heck",
-+  "proc-macro-error3",
-+@@ -1097,9 +1097,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-engine"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "9624a038a70668003d9ef579c9d58c5c6b7c4b71e91518441ca51e004367d01e"
-++checksum = "f61e90191eaa7c0b7a979e6e935ae9970a6e9fef5d69140b97296064b97def34"
-+ dependencies = [
-+  "fancy-regex",
-+  "log",
-+@@ -1112,9 +1112,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-experimental"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "8900751ec5ddae2757ec9f8095b7c11ab470e84e689b2ff8ac4d945b4f2f4ef0"
-++checksum = "a4111afa74b8f4ad41cdf6b4aad87cf59e5731cc7149b54ec4a5a53f5b0c9c52"
-+ dependencies = [
-+  "itertools 0.15.0",
-+  "thiserror 2.0.20",
-+@@ -1122,9 +1122,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-glob"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "562d41b0098df79d66e5a47537744ea901954260c23e7515f2117ebac6246fad"
-++checksum = "3aae141d5ffc15e59d30390008e05bb5473d78c9355421fec35aafb15f2be0bb"
-+ dependencies = [
-+  "anyhow",
-+  "log",
-+@@ -1134,9 +1134,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-path"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "0909df2d047a887b37329b463d1a852246d40900bfd244f93ce32f4e3e3be7d3"
-++checksum = "8fc326ae23f2a7be09df9be157da4f9f44e3d72f23e80a8d035a41d82b9c8e01"
-+ dependencies = [
-+  "dirs",
-+  "omnipath",
-+@@ -1146,9 +1146,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-plugin"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "29b649a9d45986b131aab57bdb0a8784960f9dc124add1bda06f088c7376b410"
-++checksum = "092c52aa37a3f1b205e9adf5b03d14b3fc9fab1228c5dbab02d6f09c10d0d1bb"
-+ dependencies = [
-+  "log",
-+  "nix",
-+@@ -1162,9 +1162,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-plugin-core"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "fd20c167e7cebb67073c43f6812d7d9c83ea195143eae53619323ae4a4ec60db"
-++checksum = "9e262196427aa75680c7a93c15907a4db74fd1b3e544b289387e99505eb81bbf"
-+ dependencies = [
-+  "interprocess",
-+  "log",
-+@@ -1179,9 +1179,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-plugin-protocol"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "7fd0f06dff8d83274e19ed25af59204fb3b6e924c931636bb1a2745d88ac8458"
-++checksum = "4c8c2afa925535bf9c425a8ea8a7b0c8f7eae7a3ab96097d7d197b241898149c"
-+ dependencies = [
-+  "nu-protocol",
-+  "nu-utils",
-+@@ -1193,9 +1193,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-protocol"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "5516ed558d0e31509c62b41fabe4f7f08c9161ff9a77131f9320f1187cc9015c"
-++checksum = "2de097ebb326f231d87b36af9fd2e95582fac1a14ddbb197e9384cf42a8a3353"
-+ dependencies = [
-+  "brotli",
-+  "bstr",
-+@@ -1209,6 +1209,7 @@ dependencies = [
-+  "heck",
-+  "humantime",
-+  "indexmap",
-++ "itertools 0.15.0",
-+  "log",
-+  "lru",
-+  "memchr",
-+@@ -1224,6 +1225,7 @@ dependencies = [
-+  "num-format",
-+  "os_pipe",
-+  "rmp-serde",
-++ "rustc-hash",
-+  "semver",
-+  "serde",
-+  "serde_json",
-+@@ -1239,11 +1241,10 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-system"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "a5b98a8adf1e469b19c80d24253f6c6de2685a3c358b56ae5b55629c55185657"
-++checksum = "ccbdf0d1243db80d99c969f2a1155d9f0b113feeff69c39b6f498651f32e0662"
-+ dependencies = [
-+- "chrono",
-+  "itertools 0.15.0",
-+  "libc",
-+  "libproc",
-+@@ -1261,9 +1262,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "nu-utils"
-+-version = "0.116.1"
-++version = "0.117.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "84f521367a3e9a70ce78759106801961f108f1bad9b80ec9195fcb5eec3a1d85"
-++checksum = "a00875ad38bccea3c23e50716ec10725e56ca79df19663c166c2d6ce27a17fbb"
-+ dependencies = [
-+  "byteyarn",
-+  "crossterm",
-+diff --git a/nu_plugin_dbus/Cargo.toml b/nu_plugin_dbus/Cargo.toml
-+index a8e0470..e5af466 100644
-+--- a/nu_plugin_dbus/Cargo.toml
-++++ b/nu_plugin_dbus/Cargo.toml
-+@@ -13,8 +13,8 @@ readme                 = "../../README.md"
-+ 
-+ [dependencies]
-+ dbus         = "0.9.12"
-+-nu-plugin    = "0.116.1"
-+-nu-protocol  = { features = [ "plugin" ], version = "0.116.1" }
-++nu-plugin    = "0.117.0"
-++nu-protocol  = { features = [ "plugin" ], version = "0.117.0" }
-+ serde        = { features = [ "derive" ], version = "1.0.228" }
-+ serde-xml-rs = "0.8.2"
-+ 
-+diff --git a/nu_plugin_xdg/Cargo.toml b/nu_plugin_xdg/Cargo.toml
-+index 35b3d72..7d75bfe 100644
-+--- a/nu_plugin_xdg/Cargo.toml
-++++ b/nu_plugin_xdg/Cargo.toml
-+@@ -12,8 +12,8 @@ repository             = "https://github.com/manic-systems/xdg-utils.nu"
-+ readme                 = "../../README.md"
-+ 
-+ [dependencies]
-+-nu-plugin   = "0.116.1"
-+-nu-protocol = { features = [ "plugin" ], version = "0.116.1" }
-++nu-plugin   = "0.117.0"
-++nu-protocol = { features = [ "plugin" ], version = "0.117.0" }
-+ xdg-core    = { path = "../xdg-core" }
-+ 
-+ [lints]
 diff --git a/pkgs/by-name/nu/nushell/plugins/xdg/package.nix b/pkgs/by-name/nu/nushell/plugins/xdg/package.nix
 new file mode 100644
 --- /dev/null
 +++ b/pkgs/by-name/nu/nushell/plugins/xdg/package.nix
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,39 @@
 +{
 +  stdenv,
 +  lib,
 +  rustPlatform,
-+  fetchFromGitHub,
++  xdg-utils-nu,
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
 +  pname = "nu_plugin_xdg";
-+  version = "0.1.0-unstable-2026-11-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "manic-systems";
-+    repo = "xdg-utils.nu";
-+    rev = "e4541a6ac913bd271e4af643864b66ab9792a906";
-+    hash = "sha256-bn0+cdlefJhWJR0jNPJIM2dNhpPiX7SRsMuwqzegpEA=";
-+  };
++  inherit (xdg-utils-nu)
++    version
++    src
++    cargoDeps
++    ;
 +
 +  sourceRoot = "${finalAttrs.src.name}/plugins";
-+
-+  cargoPatches = [ ./bump-nu-0.117.patch ];
-+
-+  cargoHash = "sha256-XI1qHyK3NqYsNljkBspWzjchJNP5kgTAeijOPidpQjY=";
 +
 +  cargoBuildFlags = [
 +    "-p"
@@ -625,6 +115,62 @@ new file mode 100644
 +    platforms = lib.platforms.linux;
 +  };
 +})
+diff --git a/pkgs/by-name/t3/t3code/browser-test.nix b/pkgs/by-name/t3/t3code/browser-test.nix
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/t3/t3code/browser-test.nix
+@@ -0,0 +1,51 @@
++{
++  browser,
++  lib,
++  t3code,
++  testers,
++  writeShellScript,
++}:
++let
++  staleBrowser = writeShellScript "stale-t3code-browser" ''
++    touch /tmp/stale-browser-executed
++    echo 'error while loading shared libraries: libstale-browser.so' >&2
++    exit 127
++  '';
++in
++testers.runNixOSTest {
++  name = "t3code-browser";
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      environment.systemPackages = [ t3code ];
++      users.users.browser.isNormalUser = true;
++      fonts.fontconfig.enable = true;
++      fonts.packages = [ pkgs.dejavu_fonts ];
++    };
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++
++    with subtest("setup recognizes the browser with an empty cache"):
++        output = machine.succeed("runuser -u browser -- t3 browser setup")
++        assert "This host is ready for T3's browser." in output
++
++    with subtest("setup ignores stale downloaded browsers"):
++        machine.succeed(
++            "install -D -m755 ${staleBrowser} "
++            "/home/browser/.t3/tools/chrome-headless-shell/linux64/old/chrome-headless-shell"
++        )
++        output = machine.succeed("runuser -u browser -- t3 browser setup")
++        assert "This host is ready for T3's browser." in output
++        machine.fail("test -e /tmp/stale-browser-executed")
++
++    with subtest("the browser renders with its sandbox enabled"):
++        output = machine.succeed(
++            "runuser -u browser -- timeout 30s ${lib.getExe browser} "
++            "--headless=new --disable-gpu --screenshot=/tmp/browser.png --dump-dom "
++            "'data:text/html,<h1>t3code-browser-ok</h1>'"
++        )
++        assert "t3code-browser-ok" in output
++        machine.succeed("test -s /tmp/browser.png")
++  '';
++}
 diff --git a/pkgs/by-name/t3/t3code/capture-helper.nix b/pkgs/by-name/t3/t3code/capture-helper.nix
 new file mode 100644
 --- /dev/null
@@ -680,7 +226,44 @@ new file mode 100644
 diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
 --- a/pkgs/by-name/t3/t3code/package.nix
 +++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -49,10 +49,6 @@
+@@ -1,6 +1,8 @@
+ {
+   lib,
++  stdenv,
+   callPackage,
++  chromium,
+   cloudflared,
+   symlinkJoin,
+   makeBinaryWrapper,
+@@ -7,6 +9,16 @@
+   enableAzureDevOps ? false,
+   azure-cli,
+   azure-cli-extensions,
++  browser ?
++    if
++      lib.elem stdenv.hostPlatform.system [
++        "x86_64-linux"
++        "aarch64-linux"
++      ]
++    then
++      chromium
++    else
++      null,
+   enableBitbucket ? false,
+   bitbucket-cli,
+   enableClaude ? false,
+@@ -34,6 +46,10 @@
+ }:
+ 
+ let
++  withBrowser = browser != null;
++  browserAppArmorPath =
++    if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
++
+   runtimePackages =
+     lib.optionals enableAzureDevOps [
+       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
+@@ -49,10 +65,6 @@
      ++ lib.optionals enableJujutsu [ jujutsu ]
      ++ lib.optionals enableOpencode [ opencode ];
  
@@ -691,7 +274,7 @@ diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package
    wrapperArgs =
      lib.optionals (runtimePackages != [ ]) [
        "--prefix"
-@@ -60,19 +56,18 @@
+@@ -60,27 +72,34 @@
        ":"
        (lib.makeBinPath runtimePackages)
      ]
@@ -715,7 +298,24 @@ diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package
      ++ lib.optionals enableResourceMonitor [
        "--set-default"
        "T3CODE_RESOURCE_MONITOR_PATH"
-@@ -90,10 +85,10 @@
+       (lib.getExe t3code-resource-monitor)
++    ]
++    ++ lib.optionals withBrowser [
++      "--set-default"
++      "T3CODE_BROWSER_PATH"
++      (lib.getExe browser)
++      "--set-default"
++      "T3CODE_BROWSER_APPARMOR_PATH"
++      browserAppArmorPath
+     ];
+ 
+ in
+-symlinkJoin {
++symlinkJoin (finalAttrs: {
+   pname = "t3code";
+   inherit (t3code-unwrapped) version;
+   __structuredAttrs = true;
+@@ -90,10 +109,10 @@
  
    nativeBuildInputs = [ makeBinaryWrapper ];
  
@@ -730,6 +330,33 @@ diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package
    '';
  
    passthru = {
+@@ -100,6 +119,13 @@
+     unwrapped = t3code-unwrapped;
+     resourceMonitor = t3code-resource-monitor;
+   }
++  // lib.optionalAttrs withBrowser {
++    inherit browser;
++    tests.browser = callPackage ./browser-test.nix {
++      inherit browser;
++      t3code = finalAttrs.finalPackage;
++    };
++  }
+   // t3code-unwrapped.passthru;
+ 
+   meta = {
+@@ -110,9 +136,11 @@
+       downloadPage
+       changelog
+       license
++      sourceProvenance
+       maintainers
+       mainProgram
++      mainDarwinApp
+       platforms
+       ;
+   };
+-}
++})
 diff --git a/pkgs/by-name/t3/t3code/resource-monitor.nix b/pkgs/by-name/t3/t3code/resource-monitor.nix
 --- a/pkgs/by-name/t3/t3code/resource-monitor.nix
 +++ b/pkgs/by-name/t3/t3code/resource-monitor.nix
@@ -795,11 +422,12 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
  }:
  
  stdenv.mkDerivation (
-@@ -30,10 +31,18 @@
+@@ -30,10 +31,19 @@
    finalAttrs:
    let
      appName = "T3 Code (Beta)";
 +    nodeArch = stdenv.hostPlatform.node.arch;
++    nodePlatform = stdenv.hostPlatform.node.platform;
      electron = electron_44;
      # Upstream package.json requires Node.js 26; the nixpkgs default is still 24.
      nodejs = nodejs_26;
@@ -814,21 +442,21 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
      desktopIcon =
        if stdenv.hostPlatform.isDarwin then
          "assets/prod/black-macos-1024.png"
-@@ -43,7 +52,7 @@
+@@ -43,7 +53,7 @@
    in
    {
      pname = "t3code-unwrapped";
 -    version = "0.1.8";
-+    version = "0.1.16";
++    version = "0.1.17";
      strictDeps = true;
      __structuredAttrs = true;
  
-@@ -51,32 +60,20 @@
+@@ -51,32 +61,22 @@
        owner = "pingdotgg";
        repo = "t3code";
        tag = "v${finalAttrs.version}";
 -      hash = "sha256-QPZpT/1zm5sLIDw3AOzUCIrmOFPwUU8jP/q1A8GzLow=";
-+      hash = "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=";
++      hash = "sha256-S9Rq49GulW3bryT66IfT1wvAtw5zswnT8JvfPwgxazM=";
      };
  
 -    postPatch = ''
@@ -840,7 +468,8 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
 -      cp ${spdx-license-list-data.json}/json/details/*.json \
 -        .generated/third-party-licenses/spdx/v3.28.0
 -    '';
--
++    patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
+ 
      nativeBuildInputs = [
        installShellFiles
        jq
@@ -858,7 +487,7 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
        copyDesktopItems
        pkg-config
      ]
-@@ -83,11 +80,17 @@
+@@ -83,11 +83,17 @@
      ++ lib.optionals stdenv.hostPlatform.isDarwin [
        cctools.libtool
        libicns
@@ -877,7 +506,7 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
  
      pnpmWorkspaces = [
        # `...` suffix is used to also include other workspace packages that are
-@@ -99,6 +102,12 @@
+@@ -99,6 +105,12 @@
        "@t3tools/scripts..."
      ];
  
@@ -890,7 +519,7 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
      pnpmDeps = fetchPnpmDeps {
        inherit pnpm;
        inherit (finalAttrs)
-@@ -106,10 +115,11 @@
+@@ -106,51 +118,83 @@
          version
          src
          pnpmWorkspaces
@@ -899,12 +528,17 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
  
        fetcherVersion = 5;
 -      hash = "sha256-ir2iMNpT5nA4ieTZT/7v5tawKH137DcfGFuzgxHfJjY=";
-+      hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
++      hash = "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=";
      };
  
-     preBuild = ''
-@@ -119,38 +129,67 @@
+-    preBuild = ''
+-      # pnpm otherwise detects the package version updates below as
+-      # dependency drift and runs another install, including lifecycle scripts.
+-      export pnpm_config_verify_deps_before_run=false
++    # Don't let pnpm reinstall dependencies after the version update.
++    env.pnpm_config_verify_deps_before_run = "false";
  
++    preBuild = ''
        node scripts/update-release-package-versions.ts ${finalAttrs.version}
  
 -      export npm_config_nodedir=${nodejs}
@@ -983,9 +617,12 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
 +      pnpm install --offline --prod --ignore-scripts --frozen-lockfile \
 +        --filter t3 --filter @t3tools/desktop
 +
-+      # Match upstream's pruneOnnxBindings for the dictation cleanup worker.
++      # Keep only the native binaries for this platform.
++      rm -rf apps/server/node_modules/node-pty/third_party/conpty
++      find node_modules -type d -path '*/prebuilds/*' \
++        ! -path '*/prebuilds/${nodePlatform}-${nodeArch}*' -prune -exec rm -r {} +
 +      find apps/server/node_modules/onnxruntime-node/bin/napi-v6 -mindepth 2 -maxdepth 2 \
-+        ! -path '*/${stdenv.hostPlatform.node.platform}/${nodeArch}' -exec rm -r {} +
++        ! -path '*/${nodePlatform}/${nodeArch}' -exec rm -r {} +
 +
 +      mkdir -p "$out/libexec/t3code"
 +      cp -r --parents \
@@ -994,7 +631,7 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
  
        # Electron derives the app name, and with it the safeStorage keyring /
        # Keychain identity, from `productName` or `name`. Use `t3code` like the
-@@ -158,18 +197,32 @@
+@@ -158,18 +202,32 @@
        jq '.name = "t3code" | del(.productName)' apps/desktop/package.json \
          > "$out"/libexec/t3code/apps/desktop/package.json
  
@@ -1031,7 +668,7 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
  
        makeWrapper ${lib.getExe nodejs} "$out"/bin/t3 \
          --add-flags "$out"/libexec/t3code/apps/server/dist/bin.mjs
-@@ -176,31 +229,23 @@
+@@ -176,31 +234,24 @@
  
        makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
          --add-flags "$out"/libexec/t3code/apps/desktop \
@@ -1044,23 +681,24 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
 -      find "$out"/libexec/t3code \
 -        -path '*/node-pty/prebuilds/darwin-*/spawn-helper' \
 -        -exec chmod 755 {} +
--
--      mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
--      png2icns \
--        "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
--        ${desktopIcon}
 +      # Shared Electron looks for the Apple Speech helper in the source tree layout.
 +      helper=native/apple-speech/build/${nodeArch}/t3-apple-speech
 +      install -Dm755 "$helper" "$out/libexec/t3code/$helper"
  
+-      mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
+-      png2icns \
+-        "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
+-        ${desktopIcon}
+-
 -      # writeDarwinBundle is a shebangless bash script; run it explicitly via
 -      # stdenv.shell to avoid Darwin's intermittent ENOEXEC fallback issues.
 -      ${stdenv.shell} ${lib.getExe writeDarwinBundle} \
 -        "$out" "${appName}" t3code-desktop t3code
-+      # Match upstream's single-architecture bundle exclusions, including objc-js.
-+      find "$out/libexec/t3code" -type d \
-+        -path '*/prebuilds/darwin-${if stdenv.hostPlatform.isAarch64 then "x64" else "arm64"}' \
-+        -prune -exec rm -rf {} +
++      # ONNX ships a second copy under the full version number.
++      onnx="$out/libexec/t3code/apps/server/node_modules/onnxruntime-node/bin/napi-v6/darwin/${nodeArch}"
++      if [[ -f "$onnx/libonnxruntime.1.dylib" && ! -L "$onnx/libonnxruntime.1.dylib" ]]; then
++        rm -f "$onnx"/libonnxruntime.1.*.*.dylib
++      fi
      ''
      + ''
 -      mkdir --parents \
@@ -1073,7 +711,7 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
          "$out"/share/icons/hicolor/scalable/apps/t3code.svg
  
        runHook postInstall
-@@ -212,13 +257,29 @@
+@@ -212,11 +263,27 @@
        done
      '';
  
@@ -1086,8 +724,8 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
 +      # Load Vulkan with Koffi so Read Aloud's downloaded plugin can find it.
 +      patchelf --add-needed libvulkan.so.1 \
 +        "$out/libexec/t3code/node_modules/.pnpm/node_modules/@koromix/koffi-linux-${nodeArch}/linux_${nodeArch}/koffi.node"
-     '';
- 
++    '';
++
 +    doInstallCheck = stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +    installCheckPhase = ''
 +      runHook preInstallCheck
@@ -1103,12 +741,10 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
 +      '
 +
 +      runHook postInstallCheck
-+    '';
-+
+     '';
+ 
      desktopItems = [
-       (makeDesktopItem {
-         name = "t3code";
-@@ -227,12 +288,14 @@
+@@ -227,12 +294,14 @@
          exec = "t3code-desktop %U";
          terminal = false;
          icon = "t3code";
@@ -1124,15 +760,89 @@ diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwra
        updateScript = nix-update-script {
          attrPath = "t3code.unwrapped";
          extraArgs = [ "--use-github-releases" ];
+@@ -245,6 +314,11 @@
+       downloadPage = "https://t3.codes/download";
+       changelog = "https://github.com/pingdotgg/t3code/releases/tag/${finalAttrs.src.tag}";
+       license = lib.licenses.mit;
++      sourceProvenance = with lib.sourceTypes; [
++        fromSource
++        binaryNativeCode # Native Node.js modules
++        binaryBytecode # WebAssembly
++      ];
+       maintainers = with lib.maintainers; [
+         _0x4bs3nt
+         iamanaws
+@@ -251,6 +325,7 @@
+         qweered
+       ];
+       mainProgram = "t3code-desktop";
++      mainDarwinApp = "${appName}.app";
+       inherit (nodejs.meta) platforms;
+     };
+   }
+diff --git a/pkgs/by-name/t3/t3code/use-system-browser.patch b/pkgs/by-name/t3/t3code/use-system-browser.patch
+new file mode 100644
+--- /dev/null
++++ b/pkgs/by-name/t3/t3code/use-system-browser.patch
+@@ -0,0 +1,47 @@
++Use the browser selected by the Nix wrapper for previews and setup.
++Keep the upstream defaults when no browser is configured.
++
++--- a/apps/server/src/cli/browser.ts
+++++ b/apps/server/src/cli/browser.ts
++@@ -170,4 +170,6 @@
++           : "";
++-      const browser = yield* installedBrowser(baseDirPath);
+++      const browser = env.T3CODE_BROWSER_PATH
+++        ? Option.some(env.T3CODE_BROWSER_PATH)
+++        : yield* installedBrowser(baseDirPath);
++       const missing = Option.isSome(browser)
++         ? yield* PreviewBrowserHost.missingLibraries(browser.value)
++--- a/apps/server/src/preview/PreviewBrowser.ts
+++++ b/apps/server/src/preview/PreviewBrowser.ts
++@@ -184,5 +184,6 @@
++
++   const installedExecutable = (release: PreviewBrowserRelease) => {
++-    const executable = path.join(installRoot, release.version, executableName);
+++    const executable =
+++      process.env.T3CODE_BROWSER_PATH || path.join(installRoot, release.version, executableName);
++     return fs.stat(executable).pipe(
++       Effect.map((info) =>
++--- a/apps/server/src/preview/PreviewBrowserHost.ts
+++++ b/apps/server/src/preview/PreviewBrowserHost.ts
++@@ -17,5 +17,9 @@
++ /** Set on Ubuntu 23.10+: unprivileged user namespaces need an AppArmor profile. */
++ const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
++-export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";
+++// Give each browser in /nix/store its own profile.
+++const browserPath = process.env.T3CODE_BROWSER_APPARMOR_PATH;
+++const profileName = browserPath ? `t3-nix-${browserPath.split("/")[3]}` : "t3-chrome-headless-shell";
+++const profileTarget = browserPath ?? "/**/tools/chrome-headless-shell/*/*/chrome-headless-shell";
+++export const APPARMOR_PROFILE_PATH = `/etc/apparmor.d/${profileName}`;
++
++ /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
++@@ -24,8 +28,8 @@
++ include <tunables/global>
++
++-profile t3-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
+++profile ${profileName} ${profileTarget} flags=(unconfined) {
++   userns,
++
++-  include if exists <local/t3-chrome-headless-shell>
+++  include if exists <local/${profileName}>
++ }
++ `;
 diff --git a/pkgs/by-name/xd/xdg-utils-nu/package.nix b/pkgs/by-name/xd/xdg-utils-nu/package.nix
 new file mode 100644
 --- /dev/null
 +++ b/pkgs/by-name/xd/xdg-utils-nu/package.nix
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,136 @@
 +{
 +  lib,
 +  stdenvNoCC,
 +  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
 +  nushell,
 +  nushellPlugins,
 +  makeWrapper,
@@ -1155,13 +865,13 @@ new file mode 100644
 +in
 +stdenvNoCC.mkDerivation (finalAttrs: {
 +  pname = "xdg-utils-nu";
-+  version = "0-unstable-2026-11-09";
++  version = "0-unstable-2026-12-05";
 +
 +  src = fetchFromGitHub {
 +    owner = "manic-systems";
 +    repo = "xdg-utils.nu";
-+    rev = "e4541a6ac913bd271e4af643864b66ab9792a906";
-+    hash = "sha256-bn0+cdlefJhWJR0jNPJIM2dNhpPiX7SRsMuwqzegpEA=";
++    rev = "907550e00bf9e6888443b845eb8d720334872df1";
++    hash = "sha256-gmCkOXUOD7Dgq3BICuyi3rp/CXMeos+R1glSmvXLxnM=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -1242,6 +952,18 @@ new file mode 100644
 +
 +    runHook postInstall
 +  '';
++
++  passthru = {
++    # Both Nushell plugins use the same Cargo workspace.
++    cargoDeps = rustPlatform.fetchCargoVendor {
++      inherit (finalAttrs) pname version src;
++      cargoRoot = "plugins";
++      hash = "sha256-AYBN8GKwsIO0C98JVR/SyXldX1Yr+h2lQ2EDmfaR4o8=";
++    };
++    updateScript = nix-update-script {
++      extraArgs = [ "--version=branch" ];
++    };
++  };
 +
 +  meta = {
 +    description = "Modern and compatible xdg-utils replacement powered by Nushell";

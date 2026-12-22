@@ -52,10 +52,10 @@ index 00000000000000..8d4c105a235275
 +  };
 +}
 diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 2391b3c2f3159c..282612defa80bb 100644
+index d15e8b77066bab..7c4a4143df4bef 100644
 --- a/pkgs/by-name/t3/t3code/package.nix
 +++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -49,10 +49,6 @@ let
+@@ -65,10 +65,6 @@ let
      ++ lib.optionals enableJujutsu [ jujutsu ]
      ++ lib.optionals enableOpencode [ opencode ];
  
@@ -66,7 +66,7 @@ index 2391b3c2f3159c..282612defa80bb 100644
    wrapperArgs =
      lib.optionals (runtimePackages != [ ]) [
        "--prefix"
-@@ -60,19 +56,18 @@ let
+@@ -76,19 +72,18 @@ let
        ":"
        (lib.makeBinPath runtimePackages)
      ]
@@ -90,7 +90,7 @@ index 2391b3c2f3159c..282612defa80bb 100644
      ++ lib.optionals enableResourceMonitor [
        "--set-default"
        "T3CODE_RESOURCE_MONITOR_PATH"
-@@ -90,10 +85,10 @@ symlinkJoin {
+@@ -114,10 +109,10 @@ symlinkJoin (finalAttrs: {
  
    nativeBuildInputs = [ makeBinaryWrapper ];
  
@@ -105,6 +105,17 @@ index 2391b3c2f3159c..282612defa80bb 100644
    '';
  
    passthru = {
+@@ -141,8 +136,10 @@ symlinkJoin (finalAttrs: {
+       downloadPage
+       changelog
+       license
++      sourceProvenance
+       maintainers
+       mainProgram
++      mainDarwinApp
+       platforms
+       ;
+   };
 diff --git a/pkgs/by-name/t3/t3code/resource-monitor.nix b/pkgs/by-name/t3/t3code/resource-monitor.nix
 index 021f6c2fb97a8e..9260563417f250 100644
 --- a/pkgs/by-name/t3/t3code/resource-monitor.nix
@@ -135,7 +146,7 @@ index 021f6c2fb97a8e..9260563417f250 100644
    meta = {
      description = "Native resource diagnostics sidecar for T3 Code";
 diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 2c083c7fbc8f34..2966f30c37807a 100644
+index f330a26d2b5227..9d364c58d63c15 100644
 --- a/pkgs/by-name/t3/t3code/unwrapped.nix
 +++ b/pkgs/by-name/t3/t3code/unwrapped.nix
 @@ -1,4 +1,6 @@
@@ -145,7 +156,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
    cctools,
    copyDesktopItems,
    electron_44,
-@@ -8,32 +10,39 @@
+@@ -8,32 +10,40 @@
    lib,
    libicns,
    libsecret,
@@ -175,6 +186,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
    let
      appName = "T3 Code (Beta)";
 +    nodeArch = stdenv.hostPlatform.node.arch;
++    nodePlatform = stdenv.hostPlatform.node.platform;
      electron = electron_44;
      # Upstream package.json requires Node.js 26; the nixpkgs default is still 24.
      nodejs = nodejs_26;
@@ -189,21 +201,21 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
      desktopIcon =
        if stdenv.hostPlatform.isDarwin then
          "assets/prod/black-macos-1024.png"
-@@ -43,7 +52,7 @@ stdenv.mkDerivation (
+@@ -43,7 +53,7 @@ stdenv.mkDerivation (
    in
    {
      pname = "t3code-unwrapped";
 -    version = "0.1.8";
-+    version = "0.1.16";
++    version = "0.1.17";
      strictDeps = true;
      __structuredAttrs = true;
  
-@@ -51,43 +60,37 @@ stdenv.mkDerivation (
+@@ -51,62 +61,39 @@ stdenv.mkDerivation (
        owner = "pingdotgg";
        repo = "t3code";
        tag = "v${finalAttrs.version}";
 -      hash = "sha256-QPZpT/1zm5sLIDw3AOzUCIrmOFPwUU8jP/q1A8GzLow=";
-+      hash = "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=";
++      hash = "sha256-S9Rq49GulW3bryT66IfT1wvAtw5zswnT8JvfPwgxazM=";
      };
  
 -    postPatch = ''
@@ -214,8 +226,28 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
 -      mkdir -p .generated/third-party-licenses/spdx/v3.28.0
 -      cp ${spdx-license-list-data.json}/json/details/*.json \
 -        .generated/third-party-licenses/spdx/v3.28.0
--    '';
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      substituteInPlace apps/server/src/preview/PreviewBrowser.ts \
+-        --replace-fail 'const executable = path.join(installRoot, release.version, executableName);' \
+-                       'const executable = process.env.T3CODE_BROWSER_PATH || path.join(installRoot, release.version, executableName);'
 -
+-      substituteInPlace apps/server/src/preview/PreviewBrowserHost.ts \
+-        --replace-fail 'export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";' \
+-                       'const nixBrowserAppArmorPath = process.env.T3CODE_BROWSER_APPARMOR_PATH;
+-      const nixBrowserProfileName = nixBrowserAppArmorPath ? `t3-nix-''${nixBrowserAppArmorPath.split("/")[3]}` : "t3-chrome-headless-shell";
+-      export const APPARMOR_PROFILE_PATH = `/etc/apparmor.d/''${nixBrowserProfileName}`;' \
+-        --replace-fail 'profile t3-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {' \
+-                       'profile ''${nixBrowserProfileName} ''${nixBrowserAppArmorPath ?? "/**/tools/chrome-headless-shell/*/*/chrome-headless-shell"} flags=(unconfined) {' \
+-        --replace-fail 'include if exists <local/t3-chrome-headless-shell>' \
+-                       'include if exists <local/''${nixBrowserProfileName}>'
+-
+-      substituteInPlace apps/server/src/cli/browser.ts \
+-        --replace-fail 'const browser = yield* installedBrowser(baseDirPath);' \
+-                       'const browser = env.T3CODE_BROWSER_PATH ? Option.some(env.T3CODE_BROWSER_PATH) : yield* installedBrowser(baseDirPath);'
+-    '';
++    patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
+ 
      nativeBuildInputs = [
        installShellFiles
        jq
@@ -251,7 +283,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
  
      pnpmWorkspaces = [
        # `...` suffix is used to also include other workspace packages that are
-@@ -99,6 +102,12 @@ stdenv.mkDerivation (
+@@ -118,6 +105,12 @@ stdenv.mkDerivation (
        "@t3tools/scripts..."
      ];
  
@@ -264,7 +296,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
      pnpmDeps = fetchPnpmDeps {
        inherit pnpm;
        inherit (finalAttrs)
-@@ -106,10 +115,11 @@ stdenv.mkDerivation (
+@@ -125,51 +118,83 @@ stdenv.mkDerivation (
          version
          src
          pnpmWorkspaces
@@ -273,12 +305,17 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
  
        fetcherVersion = 5;
 -      hash = "sha256-ir2iMNpT5nA4ieTZT/7v5tawKH137DcfGFuzgxHfJjY=";
-+      hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
++      hash = "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=";
      };
  
-     preBuild = ''
-@@ -119,38 +129,67 @@ stdenv.mkDerivation (
+-    preBuild = ''
+-      # pnpm otherwise detects the package version updates below as
+-      # dependency drift and runs another install, including lifecycle scripts.
+-      export pnpm_config_verify_deps_before_run=false
++    # Don't let pnpm reinstall dependencies after the version update.
++    env.pnpm_config_verify_deps_before_run = "false";
  
++    preBuild = ''
        node scripts/update-release-package-versions.ts ${finalAttrs.version}
  
 -      export npm_config_nodedir=${nodejs}
@@ -298,7 +335,16 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
 -    '';
 +    # Some npm packages ship musl and glibc binaries together.
 +    autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
-+
+ 
+-    # Many dependencies vendors many prebuilt native artifacts for non-host
+-    # platforms, and some of those binaries are statically linked. Let fixup
+-    # handle wrappers, shebangs, and stripping, but skip patchelf on the
+-    # vendored tree.
+-    dontPatchELF = true;
+-    # The tmpdir audit hook also shells out to patchelf while scanning every
+-    # vendored ELF for leaked build paths. That produces spurious warnings on
+-    # some dependencies' static foreign-platform binaries.
+-    noAuditTmpdir = true;
 +    # Speech backends load sibling libraries relative to their own directory.
 +    autoPatchelfFlags = [ "--preserve-origin" ];
 +
@@ -321,16 +367,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
 +      import { Effect, Path } from "effect";
 +      import plist from "plist";
 +      import { createBuildConfig } from "./build-desktop-artifact.ts";
- 
--    # Many dependencies vendors many prebuilt native artifacts for non-host
--    # platforms, and some of those binaries are statically linked. Let fixup
--    # handle wrappers, shebangs, and stripping, but skip patchelf on the
--    # vendored tree.
--    dontPatchELF = true;
--    # The tmpdir audit hook also shells out to patchelf while scanning every
--    # vendored ELF for leaked build paths. That produces spurious warnings on
--    # some dependencies' static foreign-platform binaries.
--    noAuditTmpdir = true;
++
 +      const config = createBuildConfig("mac", "dir", "${finalAttrs.version}", false, false);
 +      const { mac } = await Effect.runPromise(Effect.provide(config, Path.layer));
 +      const file = process.argv[2];
@@ -357,9 +394,12 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
 +      pnpm install --offline --prod --ignore-scripts --frozen-lockfile \
 +        --filter t3 --filter @t3tools/desktop
 +
-+      # Match upstream's pruneOnnxBindings for the dictation cleanup worker.
++      # Keep only the native binaries for this platform.
++      rm -rf apps/server/node_modules/node-pty/third_party/conpty
++      find node_modules -type d -path '*/prebuilds/*' \
++        ! -path '*/prebuilds/${nodePlatform}-${nodeArch}*' -prune -exec rm -r {} +
 +      find apps/server/node_modules/onnxruntime-node/bin/napi-v6 -mindepth 2 -maxdepth 2 \
-+        ! -path '*/${stdenv.hostPlatform.node.platform}/${nodeArch}' -exec rm -r {} +
++        ! -path '*/${nodePlatform}/${nodeArch}' -exec rm -r {} +
 +
 +      mkdir -p "$out/libexec/t3code"
 +      cp -r --parents \
@@ -368,7 +408,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
  
        # Electron derives the app name, and with it the safeStorage keyring /
        # Keychain identity, from `productName` or `name`. Use `t3code` like the
-@@ -158,49 +197,55 @@ stdenv.mkDerivation (
+@@ -177,49 +202,56 @@ stdenv.mkDerivation (
        jq '.name = "t3code" | del(.productName)' apps/desktop/package.json \
          > "$out"/libexec/t3code/apps/desktop/package.json
  
@@ -422,18 +462,20 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
 -      png2icns \
 -        "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
 -        ${desktopIcon}
-+      # Shared Electron looks for the Apple Speech helper in the source tree layout.
-+      helper=native/apple-speech/build/${nodeArch}/t3-apple-speech
-+      install -Dm755 "$helper" "$out/libexec/t3code/$helper"
- 
+-
 -      # writeDarwinBundle is a shebangless bash script; run it explicitly via
 -      # stdenv.shell to avoid Darwin's intermittent ENOEXEC fallback issues.
 -      ${stdenv.shell} ${lib.getExe writeDarwinBundle} \
 -        "$out" "${appName}" t3code-desktop t3code
-+      # Match upstream's single-architecture bundle exclusions, including objc-js.
-+      find "$out/libexec/t3code" -type d \
-+        -path '*/prebuilds/darwin-${if stdenv.hostPlatform.isAarch64 then "x64" else "arm64"}' \
-+        -prune -exec rm -rf {} +
++      # Shared Electron looks for the Apple Speech helper in the source tree layout.
++      helper=native/apple-speech/build/${nodeArch}/t3-apple-speech
++      install -Dm755 "$helper" "$out/libexec/t3code/$helper"
++
++      # ONNX ships a second copy under the full version number.
++      onnx="$out/libexec/t3code/apps/server/node_modules/onnxruntime-node/bin/napi-v6/darwin/${nodeArch}"
++      if [[ -f "$onnx/libonnxruntime.1.dylib" && ! -L "$onnx/libonnxruntime.1.dylib" ]]; then
++        rm -f "$onnx"/libonnxruntime.1.*.*.dylib
++      fi
      ''
      + ''
 -      mkdir --parents \
@@ -446,7 +488,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
          "$out"/share/icons/hicolor/scalable/apps/t3code.svg
  
        runHook postInstall
-@@ -212,11 +257,27 @@ stdenv.mkDerivation (
+@@ -231,11 +263,27 @@ stdenv.mkDerivation (
        done
      '';
  
@@ -479,7 +521,7 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
      '';
  
      desktopItems = [
-@@ -227,12 +288,14 @@ stdenv.mkDerivation (
+@@ -246,12 +294,14 @@ stdenv.mkDerivation (
          exec = "t3code-desktop %U";
          terminal = false;
          icon = "t3code";
@@ -495,3 +537,75 @@ index 2c083c7fbc8f34..2966f30c37807a 100644
        updateScript = nix-update-script {
          attrPath = "t3code.unwrapped";
          extraArgs = [ "--use-github-releases" ];
+@@ -264,12 +314,18 @@ stdenv.mkDerivation (
+       downloadPage = "https://t3.codes/download";
+       changelog = "https://github.com/pingdotgg/t3code/releases/tag/${finalAttrs.src.tag}";
+       license = lib.licenses.mit;
++      sourceProvenance = with lib.sourceTypes; [
++        fromSource
++        binaryNativeCode # Native Node.js modules
++        binaryBytecode # WebAssembly
++      ];
+       maintainers = with lib.maintainers; [
+         _0x4bs3nt
+         iamanaws
+         qweered
+       ];
+       mainProgram = "t3code-desktop";
++      mainDarwinApp = "${appName}.app";
+       inherit (nodejs.meta) platforms;
+     };
+   }
+diff --git a/pkgs/by-name/t3/t3code/use-system-browser.patch b/pkgs/by-name/t3/t3code/use-system-browser.patch
+new file mode 100644
+index 00000000000000..0fdfcdd6ec64e1
+--- /dev/null
++++ b/pkgs/by-name/t3/t3code/use-system-browser.patch
+@@ -0,0 +1,47 @@
++Use the browser selected by the Nix wrapper for previews and setup.
++Keep the upstream defaults when no browser is configured.
++
++--- a/apps/server/src/cli/browser.ts
+++++ b/apps/server/src/cli/browser.ts
++@@ -170,4 +170,6 @@
++           : "";
++-      const browser = yield* installedBrowser(baseDirPath);
+++      const browser = env.T3CODE_BROWSER_PATH
+++        ? Option.some(env.T3CODE_BROWSER_PATH)
+++        : yield* installedBrowser(baseDirPath);
++       const missing = Option.isSome(browser)
++         ? yield* PreviewBrowserHost.missingLibraries(browser.value)
++--- a/apps/server/src/preview/PreviewBrowser.ts
+++++ b/apps/server/src/preview/PreviewBrowser.ts
++@@ -184,5 +184,6 @@
++
++   const installedExecutable = (release: PreviewBrowserRelease) => {
++-    const executable = path.join(installRoot, release.version, executableName);
+++    const executable =
+++      process.env.T3CODE_BROWSER_PATH || path.join(installRoot, release.version, executableName);
++     return fs.stat(executable).pipe(
++       Effect.map((info) =>
++--- a/apps/server/src/preview/PreviewBrowserHost.ts
+++++ b/apps/server/src/preview/PreviewBrowserHost.ts
++@@ -17,5 +17,9 @@
++ /** Set on Ubuntu 23.10+: unprivileged user namespaces need an AppArmor profile. */
++ const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
++-export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";
+++// Give each browser in /nix/store its own profile.
+++const browserPath = process.env.T3CODE_BROWSER_APPARMOR_PATH;
+++const profileName = browserPath ? `t3-nix-${browserPath.split("/")[3]}` : "t3-chrome-headless-shell";
+++const profileTarget = browserPath ?? "/**/tools/chrome-headless-shell/*/*/chrome-headless-shell";
+++export const APPARMOR_PROFILE_PATH = `/etc/apparmor.d/${profileName}`;
++
++ /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
++@@ -24,8 +28,8 @@
++ include <tunables/global>
++
++-profile t3-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
+++profile ${profileName} ${profileTarget} flags=(unconfined) {
++   userns,
++
++-  include if exists <local/t3-chrome-headless-shell>
+++  include if exists <local/${profileName}>
++ }
++ `;
