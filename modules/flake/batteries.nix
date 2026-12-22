@@ -1,20 +1,39 @@
 {
   den,
+  inputs,
   lib,
   ...
 }:
 let
   inherit (den.ful) host user;
+  readSecrets =
+    dir:
+    let
+      file = dir + "/secrets.yaml";
+      yaml = if builtins.pathExists file then inputs.evaml.lib.importYAML file else { };
+    in
+    {
+      inherit file;
+      keys = lib.remove "sops" (builtins.attrNames yaml);
+    };
+
   createHost =
     dir: system: platform:
     let
       name = baseNameOf dir;
+      secrets = readSecrets dir;
     in
     {
       ${system}.${name}.aspect.includes = [
         den.batteries.hostname
         den.batteries.user-aspects
         den.aspects.sops
+        {
+          os.sops = {
+            defaultSopsFile = secrets.file;
+            secrets = lib.genAttrs secrets.keys (_: { });
+          };
+        }
         platform
         host.${name}
       ];

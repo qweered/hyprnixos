@@ -11,16 +11,9 @@
       den.aspects.services
       den.aspects.virtualization
     ];
-    nixos.sops = {
-      defaultSopsFile = ./secrets.yaml;
-      secrets = {
-        nix-access-tokens = {
-          mode = "0440";
-          group = "keys";
-        };
-        nix-builder-key = { };
-        cachix-auth-token = { };
-      };
+    nixos.sops.secrets.nix-access-tokens = {
+      mode = "0440";
+      group = "keys";
     };
   };
 }
