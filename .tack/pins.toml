@@ -18,6 +18,7 @@ names = ["git-hooks", "git-hooks-nix", "nix-darwin", "treefmt-nix"]
 
 [inputs.cade]
 url = "gh:manic-systems/cade"
+exclude_follow = ["nixpkgs"]
 
 [inputs.declarative-flatpak]
 url = "gh:in-a-dil-emma/declarative-flatpak/latest"
@@ -54,6 +55,11 @@ url = "gh:numtide/llm-agents.nix"
 
 [inputs.ncro]
 url = "gh:manic-systems/ncro"
+exclude_follow = ["nixpkgs"]
+
+[inputs.nib]
+url = "gh:manic-systems/nib"
+exclude_follow = ["nixpkgs"]
 
 [inputs.nix-cachyos-kernel]
 url = "gh:xddxdd/nix-cachyos-kernel/release"

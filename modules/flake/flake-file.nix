@@ -101,8 +101,12 @@
       declarative-flatpak.url = "gh:in-a-dil-emma/declarative-flatpak/latest";
 
       # TODO: add to nixpkgs
+      nib.url = "gh:manic-systems/nib";
+      nib.excludeFollow = [ "nixpkgs" ]; # Keep upstream nixpkgs for cache hits.
       ncro.url = "gh:manic-systems/ncro";
+      ncro.excludeFollow = [ "nixpkgs" ]; # Keep upstream nixpkgs for cache hits.
       cade.url = "gh:manic-systems/cade";
+      cade.excludeFollow = [ "nixpkgs" ]; # Keep upstream nixpkgs for cache hits.
     };
   };
 }

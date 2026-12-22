@@ -1,0 +1,7 @@
+[lint]
+select = ["all"]
+
+# Keep generated files out of editor diagnostics and standalone nib checks.
+[[lint.overrides]]
+paths  = ["**/.tack/**"]
+ignore = ["all"]

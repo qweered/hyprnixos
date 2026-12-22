@@ -10,9 +10,17 @@ sets the hostname and the `nixosConfigurations` entry. Only directories with a
 
 ## Formatting and checks
 
-Run `nix fmt` to apply deadnix, statix and nixfmt-rs in order. Run
-`nix flake check` to verify formatting and the generated Tack pins.
-Neither command requires a development shell or Git hooks.
+Run `nix fmt` to apply [nib](https://github.com/manic-systems/nib) fixes and
+then nixfmt-rs. Nib reads [nib.toml](nib.toml) on top of your personal
+settings. Remaining warnings and errors need manual fixes.
+
+`nix flake check` verifies the generated Tack pins on every configured system.
+It also checks formatting wherever nib publishes a package, currently
+`x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+
+Check unused arguments when editing module headers. For example, nib leaves
+`lib` in `{ pkgs, lib, ... }: pkgs.hello` because it skips top-level named
+parameters. It also leaves eta reductions and empty argument patterns alone.
 
 ## Updating inputs
 

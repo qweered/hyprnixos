@@ -12,6 +12,7 @@
     "import-tree": "github:denful/import-tree",
     "llm-agents": "github:numtide/llm-agents.nix",
     "ncro": "github:manic-systems/ncro",
+    "nib": "github:manic-systems/nib",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixcord": "github:4evy/nixcord",
@@ -139,6 +140,16 @@
     "rev": "36ac0cf849fd88c965d03a0a5359c95e222609e3",
     "narHash": "sha256-1DxQEE8/Oz1kXK/0/KzMOiic5qoXS31smFMggvhwYUM=",
     "lastModified": 1797198213,
+    "public": true
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "8d60e5ffee42752365156498f3fee4b6aa29ae09",
+    "narHash": "sha256-uCpSamr98eeSvWq+KA75MTX3tjCDJQtQsYQwVRAKppo=",
+    "lastModified": 1797939054,
+    "archive": null,
     "public": true
   },
   "nix-cachyos-kernel": {

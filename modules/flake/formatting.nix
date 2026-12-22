@@ -21,22 +21,15 @@
           ];
           # TODO: keep-sorted, nixf-diagnose
           formatter = {
-            deadnix = {
-              command = lib.getExe pkgs.deadnix;
-              options = [ "--edit" ];
+            # TODO: Replace nib's bundled ShellCheck with a Rust implementation.
+            nib = {
+              command = lib.getExe inputs.nib.packages.${system}.default;
+              options = [
+                "check"
+                "--fix"
+              ];
               includes = [ "*.nix" ];
               priority = 0;
-            };
-            statix = {
-              # statix fix accepts a single target, while treefmt batches files.
-              command = pkgs.writeShellScript "statix-fix" ''
-                set -e
-                for file in "$@"; do
-                  ${lib.getExe pkgs.statix} fix "$file"
-                done
-              '';
-              includes = [ "*.nix" ];
-              priority = 1;
             };
             nixfmt = {
               command = lib.getExe pkgs.nixfmt-rs;
@@ -45,7 +38,7 @@
                 "--strict"
               ];
               includes = [ "*.nix" ];
-              priority = 2;
+              priority = 1;
             };
           };
         };
