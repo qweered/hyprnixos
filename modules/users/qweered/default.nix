@@ -34,6 +34,7 @@ in
         den.aspects.spotify
         den.aspects.discord
       ];
+      homeManager.home.file.".face".source = ../../../assets/face.png;
       homeManager.imports = [ (inputs.import-tree ./homeManager) ];
       nixos = { config, ... }: {
         sops.secrets = {
