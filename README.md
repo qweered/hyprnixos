@@ -8,7 +8,7 @@ A NixOS configuration flake for a Hyprland-based desktop, built with
 hardware configuration. [`den.users.qweered`](modules/flake/qweered.nix) assigns
 `qweered` to `hyprnix` and defines the account and Home Manager configuration
 in its inline aspect.
-The [previous host discovery and user profiles](modules/_unused/multihost/)
+The [previous host discovery and user profiles](modules/unused/multihost/)
 are archived.
 
 ## Formatting and checks
@@ -57,7 +57,7 @@ Declare keys and permissions in [the SOPS aspect](modules/flake/sops.nix).
 On reinstall, restore the private host key at `/var/lib/ssh/ssh_host_ed25519_key`
 before activation. The login password hash for `qweered` depends on it.
 
-The [previous multi-host setup](modules/_unused/sops/) is archived.
+The [previous multi-host setup](modules/unused/sops/) is archived.
 Adding a host or user no longer enrolls it for secrets.
 
 ## Secure Boot (first boot on a new host)
