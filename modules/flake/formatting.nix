@@ -17,9 +17,8 @@
           excludes = [
             ".tack/**"
             "**/.tack/**"
-            ".direnv/**"
           ];
-          # TODO: keep-sorted, nixf-diagnose
+          # TODO: keep-sorted
           formatter = {
             # TODO: Replace nib's bundled ShellCheck with a Rust implementation.
             nib = {
