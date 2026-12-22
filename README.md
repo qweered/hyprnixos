@@ -6,8 +6,9 @@ A NixOS configuration flake for a Hyprland-based desktop, built with
 The directory names under [`modules/hosts/`](modules/hosts/) and
 [`modules/users/`](modules/users/) determine host and account names.
 Each `default.nix` reads its directory name with `builtins.baseNameOf ./.`.
-The [host](modules/hosts/hyprnix/default.nix) loads local NixOS modules from
-`nixos/`. The [user](modules/users/qweered/default.nix) loads personal
+The [host](modules/hosts/hyprnix/default.nix) reads the system identifier
+from its `facter.json` and loads local NixOS modules from `nixos/`.
+The [user](modules/users/qweered/default.nix) loads personal
 Home Manager modules from `homeManager/`.
 
 Host membership is explicit. When renaming a host, update its references

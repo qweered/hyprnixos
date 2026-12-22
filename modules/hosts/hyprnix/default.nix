@@ -1,6 +1,16 @@
-{ den, inputs, ... }:
 {
-  den.hosts.x86_64-linux.${builtins.baseNameOf ./.}.aspect = {
+  den,
+  inputs,
+  lib,
+  ...
+}:
+let
+  name = builtins.baseNameOf ./.;
+  report = ./facter.json;
+  inherit (lib.importJSON report) system;
+in
+{
+  den.hosts.${system}.${name}.aspect = {
     includes = [
       den.batteries.hostname
       den.batteries.user-aspects
@@ -21,7 +31,7 @@
           (inputs.import-tree ./nixos)
           inputs.disko.nixosModules.disko
         ];
-        hardware.facter.reportPath = ./facter.json;
+        hardware.facter.reportPath = report;
         users.mutableUsers = false;
         users.defaultUserShell = pkgs.nushell;
         home-manager = {
