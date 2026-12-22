@@ -3,10 +3,12 @@
 A NixOS configuration flake for a Hyprland-based desktop, built with
 [Den](https://github.com/denful/den) and [`import-tree`](https://github.com/denful/import-tree).
 
-The active host is [`hyprnix`](modules/hosts/hyprnix) with the
-[`qweered`](modules/users/qweered.nix) user profile. The host directory name
-sets the hostname and the `nixosConfigurations` entry. Only directories with a
-`facter.json` report are active.
+[`modules/flake/den.nix`](modules/flake/den.nix) declares one x86_64 Linux host
+and one Home Manager user. The [`hyprnix` aspect](modules/flake/hyprnix.nix)
+imports the system and hardware configuration. The
+[`qweered` aspect](modules/flake/qweered.nix) defines the account and its home.
+The [previous host discovery and user profiles](modules/_unused/multihost/)
+are archived.
 
 ## Formatting and checks
 
