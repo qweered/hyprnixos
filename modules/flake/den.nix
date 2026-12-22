@@ -7,5 +7,5 @@
   ];
 
   den.systems = lib.systems.flakeExposed;
-  den.hosts.x86_64-linux.hyprnix.users.qweered.classes = [ "homeManager" ];
+  den.hosts.x86_64-linux.hyprnix = { };
 }
