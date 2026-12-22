@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  user,
   ...
 }:
 
@@ -293,7 +292,7 @@
                 icon = " ";
                 key = "c";
                 desc = "Config";
-                action = ":lua Snacks.dashboard.pick('files', { cwd = '${user.flakeDirectory}' })";
+                action = ":lua Snacks.dashboard.pick('files', { cwd = '${config.programs.nh.flake}' })";
               }
               {
                 icon = " ";
@@ -611,7 +610,7 @@
         {
           mode = "n";
           key = "<leader>fc";
-          action = ''<cmd>lua Snacks.picker.files({ cwd = "${user.flakeDirectory}" })<CR>'';
+          action = ''<cmd>lua Snacks.picker.files({ cwd = "${config.programs.nh.flake}" })<CR>'';
           desc = "Find Config File";
         }
 
