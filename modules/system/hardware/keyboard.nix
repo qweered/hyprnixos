@@ -1,9 +1,4 @@
-{
-  cfg,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 let
   canary = toString (
@@ -91,27 +86,24 @@ let
       };
     ''
   );
-  layouts = lib.unique (lib.concatMap (user: user.keyboardLayouts) (lib.attrValues cfg.users));
-
-  selected = lib.filterAttrs (name: _: lib.elem name layouts) {
-    canary = {
-      description = "Best layout ever";
-      languages = [ "eng" ];
-      symbolsFile = canary;
-    };
-    rus_canary = {
-      description = "Russian mnemonic of canary layout";
-      languages = [ "rus" ];
-      symbolsFile = rus_canary;
-    };
-  };
 in
 {
   console.useXkbConfig = true;
 
   services.xserver.xkb = {
-    layout = lib.concatStringsSep "," layouts;
+    layout = "canary,rus_canary";
     options = "grp:alt_shift_toggle,lv3:ralt_switch";
-    extraLayouts = selected;
+    extraLayouts = {
+      canary = {
+        description = "Best layout ever";
+        languages = [ "eng" ];
+        symbolsFile = canary;
+      };
+      rus_canary = {
+        description = "Russian mnemonic of canary layout";
+        languages = [ "rus" ];
+        symbolsFile = rus_canary;
+      };
+    };
   };
 }
