@@ -23,7 +23,6 @@
         users.mutableUsers = false;
         users.defaultUserShell = pkgs.nushell;
         home-manager = {
-          extraSpecialArgs = { inherit inputs; };
           verbose = true;
           useGlobalPkgs = true;
           useUserPackages = true;
