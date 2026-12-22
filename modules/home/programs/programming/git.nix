@@ -2,6 +2,14 @@
 
 {
   programs = {
+    b4 = {
+      enable = true;
+      settings = {
+        send-endpoint-web = "https://lkml.kernel.org/_b4_submit";
+        prep-cover-strategy = "branch-description";
+      };
+    };
+
     gh.enable = true;
     lazygit.enable = true;
     mergiraf = {
@@ -25,7 +33,7 @@
       enable = true;
       settings = {
         user = {
-          name = "Aliaksandr";
+          name = "Aliaksandr Samatyia";
           email = "grubian2@gmail.com";
         };
         signing = {
@@ -75,9 +83,16 @@
       ];
 
       settings = {
-        user.name = "Aliaksandr";
+        user.name = "Aliaksandr Samatyia";
         user.email = "grubian2@gmail.com";
         github.user = "qweered";
+        format.filenameMaxLength = 120;
+        sendemail = {
+          confirm = "always";
+          thread = true;
+          chainReplyTo = false;
+          suppressCc = "self";
+        };
         feature.experimental = false; # TODO: debug if it influences fsmonitor, then enable
         credential.helper = "libsecret";
 
