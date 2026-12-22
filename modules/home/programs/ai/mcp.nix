@@ -1,4 +1,4 @@
-{ osConfig, user, ... }:
+{ osConfig, ... }:
 {
   programs.mcp = {
     enable = true;
@@ -9,7 +9,7 @@
           "-y"
           "@upstash/context7-mcp"
         ];
-        env.CONTEXT7_API_KEY.file = osConfig.sops.secrets."${user.name}/context7-api-key".path;
+        env.CONTEXT7_API_KEY.file = osConfig.sops.secrets."qweered/context7-api-key".path;
       };
       mantine = {
         command = "bunx";
