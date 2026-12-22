@@ -18,7 +18,6 @@
     sessionVariables = {
       # for nix shell, nix run, etc. https://github.com/NixOS/nix/issues/9875
       NIXPKGS_ALLOW_INSECURE = "1";
-      BROWSER = user.browser;
       QT_QPA_PLATFORMTHEME = "qt6ct";
       NIXOS_OZONE_WL = "1"; # use wayland in electron packages
       MOZ_ENABLE_WAYLAND = "1"; # use wayland in firefox
