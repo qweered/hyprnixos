@@ -1,9 +1,9 @@
-{ user, ... }:
+{ config, ... }:
 
 {
   programs.nh = {
     enable = true;
-    flake = user.flakeDirectory;
+    flake = "${config.home.homeDirectory}/hyprnixos";
   };
 
   home.sessionVariables.NH_ASK = 1;
