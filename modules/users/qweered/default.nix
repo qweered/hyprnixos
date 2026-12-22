@@ -1,7 +1,4 @@
 { den, ... }:
-let
-  name = baseNameOf ./.;
-in
 {
   den.users = den.batteries.create-home ./. [ "hyprnix" ];
 
@@ -33,23 +30,6 @@ in
     ];
 
     homeManager.home.file.".face".source = ../../../assets/face.png;
-
-    nixos = { config, ... }: {
-      sops.secrets = {
-        "${name}/password" = {
-          sopsFile = ./secrets.yaml;
-          key = "password";
-          neededForUsers = true;
-        };
-        "${name}/context7-api-key" = {
-          sopsFile = ./secrets.yaml;
-          key = "context7-api-key";
-          owner = name;
-        };
-      };
-
-      users.users.${name}.hashedPasswordFile = config.sops.secrets."${name}/password".path;
-    };
 
     user = {
       description = "The only and the greatest admin";

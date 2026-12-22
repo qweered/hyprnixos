@@ -76,6 +76,7 @@ in
       dir: hosts:
       let
         name = baseNameOf dir;
+        secrets = readSecrets dir;
       in
       {
         ${name} = {
@@ -88,6 +89,24 @@ in
               den.batteries.define-user
               user.${name}
             ];
+            os.sops.secrets = lib.genAttrs' (lib.remove "password" secrets.keys) (
+              key:
+              lib.nameValuePair "${name}/${key}" {
+                inherit key;
+                sopsFile = secrets.file;
+                owner = name;
+              }
+            );
+            nixos =
+              { config, ... }:
+              lib.optionalAttrs (builtins.elem "password" secrets.keys) {
+                sops.secrets."${name}/password" = {
+                  sopsFile = secrets.file;
+                  key = "password";
+                  neededForUsers = true;
+                };
+                users.users.${name}.hashedPasswordFile = config.sops.secrets."${name}/password".path;
+              };
             homeManager = { osConfig, pkgs, ... }: {
               # Darwin's numeric state version isn't a Home Manager release.
               home.stateVersion = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (lib.mkDefault osConfig.system.stateVersion);
