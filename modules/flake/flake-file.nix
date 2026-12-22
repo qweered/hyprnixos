@@ -35,15 +35,15 @@
         systems = "systems";
         # TODO: should we use it?
         import-tree = "import-tree";
-        git-hooks = [
-          "git-hooks"
-          "git-hooks-nix"
-        ];
-        treefmt-nix = "treefmt-nix";
         flake-parts = "flake-parts";
         flake-compat = "flake-compat";
       };
-      omitInputs = [ "nix-darwin" ];
+      omitInputs = [
+        "git-hooks"
+        "git-hooks-nix"
+        "nix-darwin"
+        "treefmt-nix"
+      ];
     };
 
     inputs = {
@@ -91,11 +91,9 @@
 
       home-manager.url = "gh:nix-community/home-manager";
       flake-compat.url = "gh:NixOS/flake-compat";
-      treefmt-nix.url = "gh:numtide/treefmt-nix";
       disko.url = "gh:nix-community/disko";
       nvf.url = "gh:notashelf/nvf";
       llm-agents.url = "gh:numtide/llm-agents.nix";
-      git-hooks.url = "gh:cachix/git-hooks.nix";
       nix-index-database.url = "gh:nix-community/nix-index-database";
       spicetify.url = "gh:Gerg-L/spicetify-nix";
       ucodenix.url = "gh:e-tho/ucodenix";

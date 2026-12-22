@@ -41,13 +41,9 @@ in
     inputs.den.flakeModules.dendritic
     inputs.den.flakeOutputs.packages
     inputs.den.flakeOutputs.checks
-    inputs.den.flakeOutputs.devShells
     (inputs.import-tree ./modules/flake)
   ];
 
   flake.nixosConfigurations = lib.genAttrs hostNames mkHost;
   den.systems = lib.systems.flakeExposed;
-  den.lib.onSystems = systems: aspect: { system }: {
-    includes = lib.optional (lib.elem system systems) aspect;
-  };
 }

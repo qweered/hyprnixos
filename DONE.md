@@ -8,7 +8,7 @@
 * git w/ gpg + ssh
 * swapspace + zram
 * determinate-nix instead of nix
-* git hooks (nixfmt-rs, deadnix,)
+* treefmt with deadnix, statix and nixfmt-rs
 * Den flake outputs + flake-file + import-tree
 
 ## Better apps

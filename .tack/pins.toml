@@ -8,15 +8,13 @@ nixpkgs-pr = "https://github.com/NixOS/nixpkgs/pull/{path}"
 [all_follow]
 flake-compat = "flake-compat"
 flake-parts = "flake-parts"
-git-hooks = ["git-hooks", "git-hooks-nix"]
 home-manager = "home-manager"
 import-tree = "import-tree"
 nixpkgs = ["nixpkgs", "nixpkgs-lib"]
 systems = "systems"
-treefmt-nix = "treefmt-nix"
 
 [omit_inputs]
-names = ["nix-darwin"]
+names = ["git-hooks", "git-hooks-nix", "nix-darwin", "treefmt-nix"]
 
 [inputs.cade]
 url = "gh:manic-systems/cade"
@@ -44,9 +42,6 @@ patches = ["https://github.com/denful/flake-file/pull/160"]
 
 [inputs.flake-parts]
 url = "gh:hercules-ci/flake-parts"
-
-[inputs.git-hooks]
-url = "gh:cachix/git-hooks.nix"
 
 [inputs.home-manager]
 url = "gh:nix-community/home-manager"
@@ -87,9 +82,6 @@ url = "gh:Gerg-L/spicetify-nix"
 [inputs.systems]
 url = "gh:nix-systems/triplet"
 frozen = "6de7bc09397911ce03636afbcf6118745ab2cda0"
-
-[inputs.treefmt-nix]
-url = "gh:numtide/treefmt-nix"
 
 [inputs.ucodenix]
 url = "gh:e-tho/ucodenix"

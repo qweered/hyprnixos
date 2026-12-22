@@ -8,6 +8,12 @@ The active host is [`hyprnix`](modules/hosts/hyprnix) with the
 sets the hostname and the `nixosConfigurations` entry. Only directories with a
 `facter.json` report are active.
 
+## Formatting and checks
+
+Run `nix fmt` to apply deadnix, statix and nixfmt-rs in order. Run
+`nix flake check` to verify formatting and the generated Tack pins.
+Neither command requires a development shell or Git hooks.
+
 ## Updating inputs
 
 Edit `flake-file.inputs` and `flake-file.tack` in

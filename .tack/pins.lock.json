@@ -8,7 +8,6 @@
     "flake-compat": "github:NixOS/flake-compat",
     "flake-file": "github:denful/flake-file/main",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "git-hooks": "github:cachix/git-hooks.nix",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:denful/import-tree",
     "llm-agents": "github:numtide/llm-agents.nix",
@@ -21,7 +20,6 @@
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify": "github:Gerg-L/spicetify-nix",
     "systems": "github:nix-systems/triplet",
-    "treefmt-nix": "github:numtide/treefmt-nix",
     "ucodenix": "github:e-tho/ucodenix"
   },
   "cade": {
@@ -105,15 +103,6 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
-    "public": true
-  },
-  "git-hooks": {
-    "type": "github",
-    "owner": "cachix",
-    "repo": "git-hooks.nix",
-    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
-    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
-    "lastModified": 1796777749,
     "public": true
   },
   "home-manager": {
@@ -257,15 +246,6 @@
     "rev": "6de7bc09397911ce03636afbcf6118745ab2cda0",
     "narHash": "sha256-bI8yrEGjrohR5hkQox7UrxDH7XqrYMwI8SL/LrJ1+S8=",
     "lastModified": 1776166891
-  },
-  "treefmt-nix": {
-    "type": "github",
-    "owner": "numtide",
-    "repo": "treefmt-nix",
-    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
-    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
-    "lastModified": 1796678579,
-    "public": true
   },
   "ucodenix": {
     "type": "github",
