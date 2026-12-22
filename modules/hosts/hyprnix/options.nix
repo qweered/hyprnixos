@@ -1,8 +1,8 @@
 {
+  system.stateVersion = "26.05";
   hyprnixos = {
     kernelFlavour = "bore-lto"; # or rt-bore-lto
     sessions = [ "hyprland" ];
-    stateVersion = "26.05";
     secureBootConfigured = true;
     userProfiles = [ "qweered" ];
   };

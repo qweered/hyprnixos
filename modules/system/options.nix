@@ -16,11 +16,6 @@
       example = [ "hyprland" ];
       description = "Desktop environments and window managers to install; the greeter offers one session per entry.";
     };
-    stateVersion = lib.mkOption {
-      type = lib.types.str;
-      example = "26.05";
-      description = "State version of the system.";
-    };
     userProfiles = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
@@ -125,10 +120,5 @@
     };
   };
 
-  # TODO: configure locale
-
-  config = {
-    _module.args.cfg = config.hyprnixos;
-    system.stateVersion = config.hyprnixos.stateVersion;
-  };
+  config._module.args.cfg = config.hyprnixos;
 }
