@@ -16,6 +16,8 @@
         "keys" # read group-gated sops secrets
       ];
     };
-    homeManager.imports = (inputs.import-tree.matchNot ".*/hacking/.*").leaves ../home;
+    homeManager.imports = (inputs.import-tree.matchNot ".*/hacking/.*").leaves ../home ++ [
+      inputs.nix-index-database.homeModules.nix-index
+    ];
   };
 }
