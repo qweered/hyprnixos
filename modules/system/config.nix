@@ -2,7 +2,6 @@
   lib,
   pkgs,
   cfg,
-  config,
   inputs,
   ...
 }:
@@ -13,30 +12,22 @@
     mutableUsers = false;
     # TODO: customize per user
     defaultUserShell = pkgs.nushell;
-    users = lib.mapAttrs (
-      name: user:
-      let
-        hashedPasswordFile = config.sops.secrets."${name}/password".path or null;
-      in
-      {
-        isNormalUser = true;
-        initialPassword = if hashedPasswordFile == null then "password" else null;
-        inherit hashedPasswordFile;
-        inherit (user) description;
-        extraGroups = [
-          "networkmanager"
-          "wheel"
-          "libvirtd"
-          "audio"
-          "video"
-          "input"
-          "podman"
-          "adbusers"
-          "keys" # read group-gated sops secrets (nix-access-tokens)
-        ]
-        ++ user.groups;
-      }
-    ) cfg.users;
+    users = lib.mapAttrs (_: user: {
+      isNormalUser = true;
+      inherit (user) description;
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "libvirtd"
+        "audio"
+        "video"
+        "input"
+        "podman"
+        "adbusers"
+        "keys" # read group-gated sops secrets (nix-access-tokens)
+      ]
+      ++ user.groups;
+    }) cfg.users;
   };
 
   home-manager = {

@@ -108,17 +108,6 @@
                 ];
                 description = "XKB layouts this user types in, most-preferred first. Merged with the other profiles' into services.xserver.xkb.layout.";
               };
-              secrets = lib.mkOption {
-                type = lib.types.listOf lib.types.str;
-                default = [ ];
-                example = [ "context7-api-key" ];
-                description = ''
-                  Keys of secrets/users/<name>.yaml to expose as
-                  /run/secrets/<name>/<key>, readable only by this user. Declared
-                  on the hosts that run the profile, which are exactly the hosts
-                  the file is encrypted to.
-                '';
-              };
               homeDirectory = lib.mkOption {
                 type = lib.types.str;
                 default = "/home/${name}";

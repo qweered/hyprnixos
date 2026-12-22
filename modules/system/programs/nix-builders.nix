@@ -1,7 +1,5 @@
 { config, ... }:
 {
-  sops.secrets.nix-builder-key = { };
-
   nix = {
     distributedBuilds = false; # only explicit
 

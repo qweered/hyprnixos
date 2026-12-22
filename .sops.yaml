@@ -1,20 +1,4 @@
-# Generated from the nix config (modules/flake-parts/sops.nix) — do not edit.
-# Change host/user options instead and run: nix run .#sops-sync
-%YAML 1.1
----
 creation_rules:
-- age:
-  - age1up3jh35rdmwn4efl25f48ssg3tauhcg05p2qfsezecx6mmxaqyzsxezmea
-  path_regex: secrets/common\.yaml$
-  pgp:
-  - 4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2
-- age:
-  - age1up3jh35rdmwn4efl25f48ssg3tauhcg05p2qfsezecx6mmxaqyzsxezmea
-  path_regex: secrets/users/qweered\.yaml$
-  pgp:
-  - 4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2
-- age:
-  - age1up3jh35rdmwn4efl25f48ssg3tauhcg05p2qfsezecx6mmxaqyzsxezmea
-  path_regex: secrets/hosts/hyprnix\.yaml$
-  pgp:
-  - 4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2
+  - path_regex: '^secrets/(common|users/qweered)\.yaml$'
+    age: age1up3jh35rdmwn4efl25f48ssg3tauhcg05p2qfsezecx6mmxaqyzsxezmea
+    pgp: 4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2
