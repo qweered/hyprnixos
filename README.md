@@ -80,12 +80,16 @@ updating any pins. To run just this check on x86_64 Linux, use
 GPG key and the age recipient derived from the SSH host key on `hyprnix`.
 
 ```bash
-nix run nixpkgs#sops -- secrets/common.yaml
+nix run nixpkgs#sops -- modules/hosts/hyprnix/secrets.yaml
 nix run nixpkgs#sops -- modules/users/qweered/secrets.yaml
 ```
 
-Declare shared secrets in [the SOPS aspect](modules/aspects/system/sops.nix)
-and account secrets in [the user entry](modules/users/qweered/default.nix).
+Each host or user keeps its encrypted `secrets.yaml` beside its `default.nix`.
+Declare machine credentials in [the host entry](modules/hosts/hyprnix/default.nix)
+and account credentials in [the user entry](modules/users/qweered/default.nix).
+The [SOPS aspect](modules/aspects/system/sops.nix) loads sops-nix and configures
+the host key. Update the path rules in `.sops.yaml` when renaming a directory.
+
 On reinstall, restore the private host key at `/var/lib/ssh/ssh_host_ed25519_key`
 before activation. The login password hash for `qweered` depends on it.
 

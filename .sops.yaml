@@ -1,4 +1,4 @@
 creation_rules:
-  - path_regex: '^(secrets/common|modules/users/qweered/secrets)\.yaml$'
+  - path_regex: '^modules/(hosts/hyprnix|users/qweered)/secrets\.yaml$'
     age: age1up3jh35rdmwn4efl25f48ssg3tauhcg05p2qfsezecx6mmxaqyzsxezmea
     pgp: 4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2

@@ -32,6 +32,17 @@ in
           inputs.disko.nixosModules.disko
         ];
         hardware.facter.reportPath = report;
+        sops = {
+          defaultSopsFile = ./secrets.yaml;
+          secrets = {
+            nix-access-tokens = {
+              mode = "0440";
+              group = "keys";
+            };
+            nix-builder-key = { };
+            cachix-auth-token = { };
+          };
+        };
         users.mutableUsers = false;
         users.defaultUserShell = pkgs.nushell;
         home-manager = {
