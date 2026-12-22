@@ -11,6 +11,7 @@
       # Tack shares this pin between dependencies. Den detects flake-parts by input name.
       # TODO: can i remove inptus from here?
       specialArgs.inputs = builtins.removeAttrs inputs [ "flake-parts" ];
-      modules = [ (inputs.import-tree ./modules/flake) ];
+      # Hosts and users import their own class modules.
+      modules = [ (inputs.import-tree.matchNot ".*/(unused|nixos|homeManager)/.*" ./modules) ];
     }).config.flake;
 }

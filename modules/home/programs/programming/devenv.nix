@@ -1,3 +1,0 @@
-{
-  programs.devenv.enable = true;
-}

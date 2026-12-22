@@ -1,3 +1,0 @@
-{
-  programs.cade.enable = true;
-}

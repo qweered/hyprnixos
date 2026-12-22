@@ -3,13 +3,43 @@
 A NixOS configuration flake for a Hyprland-based desktop, built with
 [Den](https://github.com/denful/den) and [`import-tree`](https://github.com/denful/import-tree).
 
-[`modules/flake/den.nix`](modules/flake/den.nix) declares the x86_64 Linux host
-`hyprnix`. The [host aspect](modules/flake/hyprnix.nix) imports the system and
-hardware configuration. [`den.users.qweered`](modules/flake/qweered.nix) assigns
-`qweered` to `hyprnix` and defines the account and Home Manager configuration
-in its inline aspect.
-The [previous host discovery and user profiles](modules/unused/multihost/)
-are archived.
+The directory names under [`modules/hosts/`](modules/hosts/) and
+[`modules/users/`](modules/users/) determine host and account names.
+Each `default.nix` reads its directory name with `builtins.baseNameOf ./.`.
+The [host](modules/hosts/hyprnix/default.nix) loads local NixOS modules from
+`nixos/`. The [user](modules/users/qweered/default.nix) loads personal
+Home Manager modules from `homeManager/`.
+
+Host membership is explicit. When renaming a host, update its references
+in users' `hosts` lists.
+
+## Adding a user
+
+Create `modules/users/alice/default.nix` and add it to Git.
+
+```nix
+{ den, ... }:
+{
+  den.users.${builtins.baseNameOf ./.} = {
+    hosts = [ "hyprnix" ];
+    classes = [ "homeManager" ];
+    aspect.includes = [
+      den.batteries.define-user
+      den.aspects.terminal
+      den.aspects.development
+    ];
+  };
+}
+```
+
+Choose features from [`modules/aspects/`](modules/aspects/). For example,
+[`development`](modules/aspects/programs/development.nix) groups several tools.
+Keep personal settings such as Git identity and SSH hosts under
+[`modules/users/`](modules/users/). The [admin aspect](modules/aspects/system/admin.nix)
+grants `wheel`, `networkmanager` and `keys` membership. Login credentials
+are configured separately, as described [below](#secrets-on-hyprnix).
+
+[`modules/unused/`](modules/unused/) is excluded from discovery.
 
 ## Formatting and checks
 
@@ -53,7 +83,8 @@ nix run nixpkgs#sops -- secrets/common.yaml
 nix run nixpkgs#sops -- secrets/users/qweered.yaml
 ```
 
-Declare keys and permissions in [the SOPS aspect](modules/flake/sops.nix).
+Declare shared secrets in [the SOPS aspect](modules/aspects/system/sops.nix)
+and account secrets in [the user entry](modules/users/qweered/default.nix).
 On reinstall, restore the private host key at `/var/lib/ssh/ssh_host_ed25519_key`
 before activation. The login password hash for `qweered` depends on it.
 
