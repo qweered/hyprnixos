@@ -9,7 +9,8 @@
       };
 
       boot = {
-        initrd.includeDefaultModules = false;
+        # LUKS needs i8042 and atkbd for the built-in keyboard before root is mounted.
+        initrd.includeDefaultModules = true;
         kernelParams = [
           # BIOS declares unsupported, but works
           "pcie_aspm=force"
