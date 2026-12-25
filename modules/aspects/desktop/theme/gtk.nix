@@ -5,6 +5,7 @@
     {
       gtk = {
         enable = true;
+        colorScheme = "dark";
         theme = {
           name = "adw-gtk3-dark";
           package = pkgs.adw-gtk3;
@@ -17,11 +18,7 @@
           name = "Adwaita Sans";
           size = 11;
         };
-        gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
-        gtk4 = {
-          theme = null;
-          extraConfig.gtk-application-prefer-dark-theme = 1;
-        };
+        gtk4.theme = null;
       };
     };
 }

@@ -65,13 +65,12 @@
 
         xdg.portal = lib.mkIf (lib.elem "hyprland" cfg.sessions) {
           enable = true;
-          # Remove xdg-desktop-portal-gtk (added by programs.hyprland) and any other
-          # unrequested portals; keep only dux-files, hyprland, and oo7.
-          # TODO: fix this properly, portal-gtk pulled by hyprland session, but it will be unneeded in next version
+          # Use GTK only for Settings so apps can read the desktop color scheme.
           extraPortals = lib.mkForce [
             config.programs.dux-files.package
             config.programs.hyprland.portalPackage
             pkgs.oo7-portal
+            pkgs.xdg-desktop-portal-gtk
           ];
           config.hyprland = {
             default = [
@@ -79,6 +78,7 @@
               "hyprland"
             ];
             "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
+            "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
           };
         };
       };
