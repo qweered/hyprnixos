@@ -41,11 +41,11 @@
         };
 
         extraConfig = ''
-          require("dms.colors") -- needed for wallpaper colors
-          -- theese are nice to config imperatively and then transfer to nix
-          require("dms.binds-user")
-          require("dms.windowrules")
-          require("dms.outputs")
+          -- require("dms.colors") -- needed for wallpaper colors
+           -- theese are nice to config imperatively and then transfer to nix
+          -- require("dms.binds-user")
+           --require("dms.windowrules")
+           --require("dms.outputs")
         '';
       };
 
