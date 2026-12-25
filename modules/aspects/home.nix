@@ -2,6 +2,7 @@
   den.aspects.home.homeManager =
     {
       config,
+      osConfig,
       ...
     }:
 
@@ -28,6 +29,21 @@
       };
 
       xdg = {
+        mimeApps = {
+          enable = true;
+          # Prefer user applications when both profiles handle the same type.
+          defaultApplicationPackages = [
+            config.home.path
+            osConfig.system.path
+          ];
+          defaultApplications = {
+            "application/x-cd-image" = "com.system76.Popsicle.desktop";
+            "text/html" = "vivaldi-stable.desktop";
+            "text/plain" = "dev.zed.Zed.desktop";
+            "text/x-tex" = "ai.storyteller.wordcraft.desktop";
+          };
+        };
+
         # TODO: upstream
         configFile."uwsm/env".text = ''
           # Load Home Manager session variables for UWSM-managed Wayland sessions
