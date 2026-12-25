@@ -30,6 +30,10 @@
     ];
 
     homeManager.home.file.".face".source = ../../../assets/face.png;
+    homeManager.xdg.configFile."dms/config.d/battery-sleep.json".text = builtins.toJSON {
+      batterySuspendTimeout = 30 * 60;
+      batterySuspendBehavior = 0; # Suspend using the selected boot entry.
+    };
 
     user = {
       description = "The only and the greatest admin";
