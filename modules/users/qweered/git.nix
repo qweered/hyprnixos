@@ -33,6 +33,7 @@
     {
       config,
       osConfig,
+      pkgs,
       ...
     }:
 
@@ -88,6 +89,7 @@
 
         git = {
           enable = true;
+          package = pkgs.gitFull; # Includes git-credential-libsecret for oo7.
           signing = {
             format = "openpgp";
             key = config.programs.gpg.settings.default-key;

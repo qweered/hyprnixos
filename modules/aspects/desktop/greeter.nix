@@ -57,27 +57,25 @@
           };
         };
 
-        # NOTE: workaround for https://github.com/NixOS/nixpkgs/issues/86884
-        # Needed to auto keyring unlock on login
-        # Also see https://github.com/JohnRTitor/nix-conf/blob/10144967486579287e270ed31b9692b8d297b1e7/modules/system/services/oo7.nix#L11
-        security.pam.services.dms-greeter.enableGnomeKeyring = true;
+        # greetd inherits oo7's PAM rules from login.
+        security.pam.services.dms-greeter.oo7.enable = true;
 
         xdg.portal = lib.mkIf (lib.elem "hyprland" cfg.sessions) {
           enable = true;
           # Remove xdg-desktop-portal-gtk (added by programs.hyprland) and any other
-          # unrequested portals; keep only dux-files, hyprland, and gnome-keyring.
+          # unrequested portals; keep only dux-files, hyprland, and oo7.
           # TODO: fix this properly, portal-gtk pulled by hyprland session, but it will be unneeded in next version
           extraPortals = lib.mkForce [
             config.programs.dux-files.package
             config.programs.hyprland.portalPackage
-            pkgs.gnome-keyring
+            pkgs.oo7-portal
           ];
           config.hyprland = {
             default = [
               "dfiles"
               "hyprland"
             ];
-            "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+            "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
           };
         };
       };

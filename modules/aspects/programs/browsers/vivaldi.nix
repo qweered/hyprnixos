@@ -5,7 +5,8 @@
       home.sessionVariables.BROWSER = "vivaldi";
       home.packages = with pkgs; [
         (vivaldi.override {
-          commandLineArgs = "--password-store=gnome-libsecret"; # Relevant for kde
+          # Chromium's name for the Secret Service client used with oo7.
+          commandLineArgs = "--password-store=gnome-libsecret";
           enableWidevine = true;
           proprietaryCodecs = true;
           inherit widevine-cdm vivaldi-ffmpeg-codecs;
