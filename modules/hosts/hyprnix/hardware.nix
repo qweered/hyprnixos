@@ -1,6 +1,7 @@
 {
   host.nixos =
     {
+      config,
       lib,
       pkgs,
       ...
@@ -28,6 +29,8 @@
             touch -d @1 kernel/firmware/acpi/hp-s3.aml
             echo kernel/firmware/acpi/hp-s3.aml | cpio --quiet --reproducible -o -H newc --owner=0:0 > "$out"
           '';
+      swapPath = "/var/lib/hp-s4/swapfile";
+      swap = lib.findFirst (s: s.device == swapPath) null config.swapDevices;
     in
     {
       hardware = {
@@ -35,6 +38,21 @@
         # amdgpu, onboard Realtek wifi + bluetooth, NIC microcode, nothing else
         firmware = with pkgs; [ linux-firmware ];
       };
+
+      # The root filesystem is LUKS2-backed XFS. The systemd initrd gets the
+      # device and file offset from HibernateLocation on each hibernation.
+      swapDevices = [
+        {
+          device = swapPath;
+          size = 16 * 1024;
+          priority = 1;
+        }
+      ];
+      systemd.services."mkswap-${swap.deviceName}".serviceConfig = {
+        StateDirectory = "hp-s4";
+        StateDirectoryMode = "0700";
+      };
+      services.upower.criticalPowerAction = "Hibernate";
 
       boot = {
         # LUKS needs i8042 and atkbd for the built-in keyboard before root is mounted.

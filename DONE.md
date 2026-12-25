@@ -6,7 +6,7 @@
 * hyprland with UWSM
 * multihost, multiuser, multicpu
 * git w/ gpg + ssh
-* swapspace + zram
+* zswap
 * determinate-nix instead of nix
 * treefmt with nib and nixfmt-rs
 * Den flake outputs + flake-file + import-tree
