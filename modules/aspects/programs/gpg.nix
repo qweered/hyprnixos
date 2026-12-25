@@ -26,7 +26,8 @@
       services.gpg-agent = {
         enable = true;
         enableSshSupport = true;
-        pinentry.package = pkgs.pinentry-qt; # TODO: use gnome
+        # Share GCR's system prompter with oo7.
+        pinentry.package = pkgs.pinentry-gnome3;
       };
     };
 }

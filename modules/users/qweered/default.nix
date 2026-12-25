@@ -15,7 +15,6 @@
       den.aspects.vivaldi
       den.aspects.devops
       den.aspects.gpg
-      den.aspects.hyprpolkitagent
       den.aspects.media-files
       den.aspects.music
       den.aspects.nix-tools

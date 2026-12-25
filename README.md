@@ -153,7 +153,15 @@ post-quantum key exchange for every OpenSSH destination. Home Manager uses
 the same list for `Host *`. Connections fail if the server supports only
 classical key exchange. Git remotes using HTTPS use their own transport settings.
 
-### Desktop keyring
+### Desktop keyring and password prompts
+
+Dux Shell handles Polkit prompts. Starting another authentication agent
+can prevent the shell from registering at login.
+
+GPG and SSH use `gpg-agent` with `pinentry-gnome3`. It shares the GCR 3
+prompter with oo7. Keep `gcr_3` registered on D-Bus in the
+[keyring module](modules/aspects/system/security/keyring.nix) so graphical
+prompts work outside GNOME.
 
 oo7 provides the desktop Secret Service and the Hyprland Secret portal.
 The PAM login stack passes the login password to oo7. On the first login
