@@ -1,7 +1,8 @@
 { den, ... }:
 {
   den.aspects.development.includes = [
-    den.aspects.devenv
+    # TODO: Re-enable devenv after verifying the build fix.
+    # den.aspects.devenv
     den.aspects.neovim
     den.aspects.python
     den.aspects.uv
