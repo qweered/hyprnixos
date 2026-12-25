@@ -1,11 +1,14 @@
 {
-  user.homeManager = {
+  user.homeManager = { osConfig, ... }: {
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
 
       settings = {
+        "github.com ssh.github.com".User = "git";
+
         "*" = {
+          KexAlgorithms = osConfig.programs.ssh.kexAlgorithms;
           forwardAgent = false;
           addKeysToAgent = "no"; # uses gpg-agent instead
           compression = true;
