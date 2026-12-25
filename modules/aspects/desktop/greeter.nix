@@ -43,6 +43,9 @@
           };
         };
 
+        # Start the graphical greeter without waiting for unrelated boot jobs.
+        systemd.services.greetd.serviceConfig.Type = lib.mkForce "simple";
+
         # The nixpkgs module only chowns non-hidden entries in /var/lib/dms-greeter:
         # `chown dms-greeter:dms-greeter *` and uses tmpfiles `.d` instead of `.Z`.
         # Leftovers from an earlier greeter account (e.g. .cache, .local owned by
