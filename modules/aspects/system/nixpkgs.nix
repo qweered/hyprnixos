@@ -20,7 +20,7 @@
             inherit (llm-agents)
               antigravity-cli
               claude-code
-              codex
+              # TODO: Revisit the Codex override when llm-agents is ahead of nixpkgs.
               freebuff
               opencode
               ;
