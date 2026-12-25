@@ -65,12 +65,11 @@
 
         xdg.portal = lib.mkIf (lib.elem "hyprland" cfg.sessions) {
           enable = true;
-          # Use GTK only for Settings so apps can read the desktop color scheme.
+          # Override the Hyprland module's default portals to exclude the GTK backend.
           extraPortals = lib.mkForce [
             config.programs.dux-files.package
             config.programs.hyprland.portalPackage
             pkgs.oo7-portal
-            pkgs.xdg-desktop-portal-gtk
           ];
           config.hyprland = {
             default = [
@@ -78,7 +77,6 @@
               "hyprland"
             ];
             "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
-            "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
           };
         };
       };

@@ -17,7 +17,6 @@
           # for nix shell, nix run, etc. https://github.com/NixOS/nix/issues/9875
           NIXPKGS_ALLOW_INSECURE = "1";
           NIXOS_OZONE_WL = "1"; # use wayland in electron packages
-          MOZ_ENABLE_WAYLAND = "1"; # use wayland in firefox
           QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"; # disable window decorations in qt apps
           QT_AUTO_SCREEN_SCALE_FACTOR = "1";
           GDK_SCALE = "1";
