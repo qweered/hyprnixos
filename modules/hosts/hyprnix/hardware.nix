@@ -34,7 +34,7 @@
     in
     {
       hardware = {
-        enableRedistributableFirmware = false;
+        enableRedistributableFirmware = true;
         # amdgpu, onboard Realtek wifi + bluetooth, NIC microcode, nothing else
         firmware = with pkgs; [ linux-firmware ];
       };
