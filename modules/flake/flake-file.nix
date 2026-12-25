@@ -61,8 +61,7 @@
           # "nixpkgs-pr:535346" # singularity-app: init
           "https://github.com/qweered/nixpkgs/pull/8" # Unfree by default
           "nixpkgs-pr:595518" # xdg-utils-nu: init
-          "nixpkgs-pr:582335" # t3code: use nixpkgs Chromium for browser previews (required by #589125)
-          "nixpkgs-pr:589125" # t3code: update
+          "nixpkgs-pr:606791" # Keep devenv's Nix 2.35 on libgit2 1.x.
         ];
       };
 
@@ -89,7 +88,10 @@
         inputs.nixpkgs-ci.follows = "nixpkgs";
       };
 
-      home-manager.url = "gh:nix-community/home-manager";
+      home-manager = {
+        url = "gh:nix-community/home-manager";
+        patches = [ "https://github.com/nix-community/home-manager/pull/10343" ]; # Deduplicate MIME defaults.
+      };
       evaml.url = "gh:TheDSCPL/evaml";
       flake-compat.url = "gh:NixOS/flake-compat";
       disko.url = "gh:nix-community/disko";
@@ -103,11 +105,11 @@
 
       # TODO: add to nixpkgs
       nib.url = "gh:manic-systems/nib";
-      nib.excludeFollow = [ "nixpkgs" ]; # Keep upstream nixpkgs for cache hits.
+      nib.excludeFollow = [ "*" ]; # For cache hit
       ncro.url = "gh:manic-systems/ncro";
-      ncro.excludeFollow = [ "nixpkgs" ]; # Keep upstream nixpkgs for cache hits.
+      ncro.excludeFollow = [ "*" ]; # For cache hit
       cade.url = "gh:manic-systems/cade";
-      cade.excludeFollow = [ "nixpkgs" ]; # Keep upstream nixpkgs for cache hits.
+      cade.excludeFollow = [ "*" ]; # For cache hit
     };
   };
 }

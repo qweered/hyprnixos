@@ -1,0 +1,16 @@
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index fa1b69d3ce43c9..318ae2469e8831 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -248,8 +248,9 @@ lib.makeExtensible (
+           src = removeFunctionalTests commonDisabledTests src;
+         }).overrideScope
+           (
+-            _: _: {
+-              libgit2 = pkgs.libgit2_2;
++            finalScope: _: {
++              libgit2 =
++                if lib.versionAtLeast finalScope.version "2.37pre20261220" then pkgs.libgit2_2 else pkgs.libgit2;
+             }
+           );
+ 

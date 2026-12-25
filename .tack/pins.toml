@@ -18,7 +18,7 @@ names = ["git-hooks", "git-hooks-nix", "nix-darwin", "treefmt-nix"]
 
 [inputs.cade]
 url = "gh:manic-systems/cade"
-exclude_follow = ["nixpkgs"]
+exclude_follow = ["*"]
 
 [inputs.declarative-flatpak]
 url = "gh:in-a-dil-emma/declarative-flatpak/latest"
@@ -49,6 +49,7 @@ url = "gh:hercules-ci/flake-parts"
 
 [inputs.home-manager]
 url = "gh:nix-community/home-manager"
+patches = ["https://github.com/nix-community/home-manager/pull/10343"]
 
 [inputs.import-tree]
 url = "gh:denful/import-tree"
@@ -58,11 +59,11 @@ url = "gh:numtide/llm-agents.nix"
 
 [inputs.ncro]
 url = "gh:manic-systems/ncro"
-exclude_follow = ["nixpkgs"]
+exclude_follow = ["*"]
 
 [inputs.nib]
 url = "gh:manic-systems/nib"
-exclude_follow = ["nixpkgs"]
+exclude_follow = ["*"]
 
 [inputs.nix-cachyos-kernel]
 url = "gh:xddxdd/nix-cachyos-kernel/release"
@@ -77,7 +78,7 @@ follows = { nixpkgs-ci = "nixpkgs", nixpkgs-packages = "nixpkgs" }
 
 [inputs.nixpkgs]
 url = "gh:NixOS/nixpkgs/nixos-unstable"
-patches = ["https://github.com/qweered/nixpkgs/pull/8", "nixpkgs-pr:595518", "nixpkgs-pr:582335", "nixpkgs-pr:589125"]
+patches = ["https://github.com/qweered/nixpkgs/pull/8", "nixpkgs-pr:595518", "nixpkgs-pr:606791"]
 
 [inputs.nvf]
 url = "gh:notashelf/nvf"

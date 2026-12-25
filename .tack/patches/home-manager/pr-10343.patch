@@ -1,0 +1,58 @@
+diff --git a/modules/misc/xdg/mime-apps.nix b/modules/misc/xdg/mime-apps.nix
+index 985f5e2aefc6..e8d3c638839d 100644
+--- a/modules/misc/xdg/mime-apps.nix
++++ b/modules/misc/xdg/mime-apps.nix
+@@ -133,7 +133,7 @@ in
+           associations = {
+             "Added Associations" = joinValues cfg.associations.added;
+             "Removed Associations" = joinValues cfg.associations.removed;
+-            "Default Applications" = joinValues cfg.defaultApplications;
++            "Default Applications" = joinValues (lib.mapAttrs (_: lib.unique) cfg.defaultApplications);
+           };
+ 
+           generateSection =
+@@ -214,6 +214,8 @@ in
+                 for mime in "''${list[@]}"; do
+                   if [[ -n $mime ]]; then
+                     mime="''${mime,,}"
++                    # Keep the first occurrence of each desktop ID in priority order.
++                    [[ ";''${defaults[$mime]-};" == *";$name;"* ]] && continue
+                     defaults["$mime"]="''${defaults[$mime]:+''${defaults[$mime]};}$name"
+                   fi
+                 done
+diff --git a/tests/modules/misc/xdg/mime-apps-basics-expected.ini b/tests/modules/misc/xdg/mime-apps-basics-expected.ini
+index ba14b7098e20..c80750cd7646 100644
+--- a/tests/modules/misc/xdg/mime-apps-basics-expected.ini
++++ b/tests/modules/misc/xdg/mime-apps-basics-expected.ini
+@@ -3,7 +3,7 @@ image/jpeg=foo4.desktop
+ image/png=foo1.desktop;foo2.desktop;foo3.desktop
+ 
+ [Default Applications]
+-image/png=default1.desktop;default2.desktop;test.desktop;.vendor-nested-viewer.desktop
++image/png=default1.desktop;test.desktop;default2.desktop;.vendor-nested-viewer.desktop
+ application/pdf=.vendor-nested-viewer.desktop
+ image/svg+xml=test.desktop
+ 
+diff --git a/tests/modules/misc/xdg/mime-apps-basics.nix b/tests/modules/misc/xdg/mime-apps-basics.nix
+index d8797a99095e..5dc0e0dce468 100644
+--- a/tests/modules/misc/xdg/mime-apps-basics.nix
++++ b/tests/modules/misc/xdg/mime-apps-basics.nix
+@@ -19,7 +19,9 @@
+     defaultApplications = {
+       "image/png" = [
+         "default1.desktop"
++        "test.desktop"
+         "default2.desktop"
++        "default1.desktop"
+       ];
+     };
+     defaultApplicationPackages = [
+@@ -41,7 +43,7 @@
+         Name=Viewer
+         Exec=true
+         mimetype=image/gif;
+-        MimeType=application/pdf;image/PNG;
++        MimeType=application/pdf;image/PNG;image/png;
+         EOF
+       '')
+     ];
