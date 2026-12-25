@@ -4,7 +4,6 @@
     den.aspects.keyring
     den.aspects.sudo
     den.aspects.systemd-ssh-vsock
-    den.aspects.throne
   ];
 
   # Require hybrid post-quantum key exchange for all OpenSSH clients.
