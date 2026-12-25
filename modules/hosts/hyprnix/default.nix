@@ -11,9 +11,5 @@
       den.aspects.services
       den.aspects.virtualization
     ];
-    nixos.sops.secrets.nix-access-tokens = {
-      mode = "0440";
-      group = "keys";
-    };
   };
 }

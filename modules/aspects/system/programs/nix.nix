@@ -1,6 +1,6 @@
 {
   den.aspects.nix-settings.nixos =
-    { config, ... }:
+    { ... }:
     {
       nixpkgs.config = {
         allowAliases = false;
@@ -23,10 +23,6 @@
 
         # NOTE: improve desktop responsiveness when updating the system, configure for low end devices
         # daemonCPUSchedPolicy = "batch";
-
-        extraOptions = ''
-          !include ${config.sops.secrets.nix-access-tokens.path}
-        '';
 
         settings = {
           keep-going = true;

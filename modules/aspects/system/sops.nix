@@ -6,8 +6,8 @@
       imports = [ inputs.sops-nix.nixosModules.sops ];
 
       sops = {
-        # Keep the host key outside the read-only /etc overlay.
-        age.sshKeyPaths = [ "/var/lib/ssh/ssh_host_ed25519_key" ];
+        age.sshKeyPaths = [ ];
+        age.keyFile = "/var/lib/sops-nix/pq-key.txt";
         gnupg.sshKeyPaths = [ ];
       };
     };

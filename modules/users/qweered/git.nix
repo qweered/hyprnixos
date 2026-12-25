@@ -1,8 +1,50 @@
 {
-  user.homeManager =
+  # Render both files at activation so the token stays out of the Nix store.
+  # TODO: rethink git/gh credentials with ssh gpg oo7 etc
+  user.nixos =
     { config, ... }:
+    let
+      token = config.sops.placeholder."qweered/github-token";
+    in
+    {
+      sops.templates."qweered-gh-hosts.yml" = {
+        owner = "qweered";
+        mode = "0400";
+        content = ''
+          github.com:
+            git_protocol: https
+            user: qweered
+            oauth_token: ${token}
+            users:
+              qweered:
+                oauth_token: ${token}
+        '';
+      };
+      sops.templates."qweered-nix-access-tokens" = {
+        owner = "qweered";
+        mode = "0400";
+        content = ''
+          extra-access-tokens = github.com=${token}
+        '';
+      };
+    };
+
+  user.homeManager =
+    {
+      config,
+      osConfig,
+      ...
+    }:
 
     {
+      xdg.configFile."gh/hosts.yml".source =
+        config.lib.file.mkOutOfStoreSymlink
+          osConfig.sops.templates."qweered-gh-hosts.yml".path;
+      # Tack follows !include when programs.tack.nixConfTokens is enabled.
+      xdg.configFile."nix/nix.conf".text = ''
+        !include ${osConfig.sops.templates."qweered-nix-access-tokens".path}
+      '';
+
       programs = {
         b4 = {
           enable = true;
